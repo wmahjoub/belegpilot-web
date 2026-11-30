@@ -341,6 +341,73 @@ document.addEventListener('DOMContentLoaded', function () {
   calc();
 });
 </script>
+<style>
+/* ===== Helles Farbschema (wie dossierpilot.ai) – Gold bleibt Akzent. Nur Farben, kein Inhalt. ===== */
+:root{
+  --navy-mid:#F7F9FB; --navy-light:#F2F5F8; --navy-card:#FFFFFF;
+  --white:#0D1B2A;
+  --text-white:#2A3A4A; --text-muted:#4A5A6A; --text-faint:#6B7C8D;
+  --border:#E8EDF2; --border-mid:#DCE3EA;
+  --accent-light:#9A6408;
+}
+body{background:#FFFFFF;color:#2A3A4A;}
+nav{background:#FFFFFF;border-bottom:1px solid #E8EDF2;}
+.mobile-menu{background:#FFFFFF;}
+.hero{background:#FFFFFF;}
+.hero::before{background:#F7F9FB;}
+.hero h1 em{color:#B87508;}
+.hero-tagline{color:#0D1B2A;}
+.hero-eyebrow{background:#FCEFD6;border-color:#F3D9A4;color:#9A6408;}
+.btn-outline{border-color:#C9D3DD;background:#FFFFFF;}
+.hero-card{box-shadow:0 10px 40px rgba(13,27,42,.08);}
+.stat-box.accent .stat-num{color:#9A6408;}
+.section-label{color:#9A6408;}
+.logos-band{background:#F7F9FB;border-top:1px solid #E8EDF2;border-bottom:1px solid #E8EDF2;}
+.logo-img-wrap{border-color:#E8EDF2;}
+.logo-img-wrap:hover{box-shadow:0 4px 14px rgba(13,27,42,.10);}
+.pain-item{background:#FEF3F2;border-left-color:#E5534B;}
+.pain-num{background:#FDE2E2;color:#B42318;}
+.cost-card{box-shadow:0 10px 40px rgba(13,27,42,.06);}
+.cost-val,.calc-saving strong{color:#9A6408;}
+.beleg-num,.step-num,.flow-num{color:#9A6408;}
+.step-num{background:#FCEFD6;border-color:#F3D9A4;}
+.flow-num{background:#FCEFD6;border-color:#F3D9A4;}
+.motto-banner{background:#FEF6E7;border-top-color:#E8A020;border-bottom-color:#E8A020;}
+.motto-banner h2 span{color:#B87508;}
+.onboarding{background:#FFFFFF;}
+.pilot-badge{background:#E3F6EC;border-color:#B7E4C7;}
+.pilot-badge-bar{background:#16A34A;}
+.pilot-badge-text h4{color:#166534;}
+.pilot-badge-text p{color:#2F6B47;}
+.flow-tag-yes{background:#E3F6EC;color:#166534;border-color:#B7E4C7;}
+.flow-tag-no{background:#FDE7E9;color:#A4262C;border-color:#F5C2C7;}
+.compare{background:#FFFFFF;}
+.compare-col.before{background:#FFF7F7;border-color:#F5C2C7;}
+.compare-col.after{background:#F3FBF6;border-color:#B7E4C7;}
+.compare-col.before h3{background:#FDE7E9;color:#A4262C;border-color:#F5C2C7;}
+.compare-col.after h3{background:#E3F6EC;color:#166534;border-color:#B7E4C7;}
+.compare-col .compare-item{color:#2A3A4A;}
+.before .ci-dot{background:#FDE7E9;color:#A4262C;}
+.after .ci-dot{background:#166534;color:#FFFFFF;}
+.ms-badge{color:#0D1B2A;}
+.btn-dark{color:#FFFFFF;}
+.bp-badges li{background:#FFFFFF;}
+.bp-badges li::before{color:#9A6408;}
+.bp-example{background:#F7F9FB;}
+.bp-example-head span{background:#FCEFD6;color:#9A6408;}
+.bp-example-alert strong{color:#B42318;}
+.bp-compare thead .bp-col-us{color:#9A6408;background:#FCEFD6;}
+.bp-compare .bp-col-us{background:#FEF6E7;}
+.calc-field input{background:#FFFFFF;}
+.hamburger span{background:#0D1B2A;}
+/* Footer bleibt dunkel wie bei DossierPilot */
+footer{background:#0D1B2A;color:#A9B6C3;border-top:none;}
+footer .nav-logo{color:#FFFFFF;}
+footer .nav-logo span{color:#E8A020!important;}
+.footer-inner{border-bottom-color:rgba(255,255,255,.12);}
+.footer-col h5{color:#8A98A6;}
+.footer-col a,.footer-bottom,.footer-bottom a,.footer-brand p{color:#A9B6C3;}
+</style>
 </head>
 <body>
 <nav>
@@ -840,15 +907,15 @@ document.addEventListener('DOMContentLoaded', function () {
     <div style="background:var(--navy-card);border:1px solid var(--border-mid);border-radius:12px;padding:2.5rem 2rem;display:flex;flex-direction:column;align-items:center;gap:1.5rem;">
       <div style="display:flex;flex-direction:column;gap:.75rem;width:100%;max-width:400px;text-align:left;">
         <div style="display:flex;align-items:center;gap:.75rem;font-size:.9rem;color:var(--text-muted);">
-          <span style="width:28px;height:28px;background:rgba(232,160,32,.15);border:1px solid rgba(232,160,32,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:var(--accent);flex-shrink:0;">1</span>
+          <span style="width:28px;height:28px;background:rgba(232,160,32,.15);border:1px solid rgba(232,160,32,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#9A6408;flex-shrink:0;">1</span>
           Termin auswählen — direkt in Ihrem Wunsch-Zeitfenster
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;font-size:.9rem;color:var(--text-muted);">
-          <span style="width:28px;height:28px;background:rgba(232,160,32,.15);border:1px solid rgba(232,160,32,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:var(--accent);flex-shrink:0;">2</span>
+          <span style="width:28px;height:28px;background:rgba(232,160,32,.15);border:1px solid rgba(232,160,32,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#9A6408;flex-shrink:0;">2</span>
           Name &amp; E-Mail eintragen — kein Konto erforderlich
         </div>
         <div style="display:flex;align-items:center;gap:.75rem;font-size:.9rem;color:var(--text-muted);">
-          <span style="width:28px;height:28px;background:rgba(232,160,32,.15);border:1px solid rgba(232,160,32,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:var(--accent);flex-shrink:0;">3</span>
+          <span style="width:28px;height:28px;background:rgba(232,160,32,.15);border:1px solid rgba(232,160,32,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:#9A6408;flex-shrink:0;">3</span>
           Bestätigung per E-Mail mit Teams-Link
         </div>
       </div>
@@ -873,7 +940,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <details style="background:var(--navy-card);border:1px solid var(--border-mid);border-radius:8px;padding:1.5rem;">
         <summary style="font-weight:600;font-size:.97rem;color:var(--white);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
           Was kostet die automatische Rechnungsverarbeitung für ein Bauunternehmen?
-          <span style="color:var(--accent);font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
+          <span style="color:#9A6408;font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
         </summary>
         <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">Das kostenlose Pilotprojekt ist ohne Invest — Sie testen BelegPilot mit Ihren eigenen Belegen, bevor Sie sich entscheiden. Die Lizenzkosten im Produktivbetrieb richten sich nach Belegvolumen und Anzahl der Nutzer. In einem 30-minütigen Gespräch erhalten Sie ein transparentes, individuelles Angebot.</p>
       </details>
@@ -881,7 +948,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <details style="background:var(--navy-card);border:1px solid var(--border-mid);border-radius:8px;padding:1.5rem;">
         <summary style="font-weight:600;font-size:.97rem;color:var(--white);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
           Wie lange dauert die Einführung der KI-Belegverarbeitung?
-          <span style="color:var(--accent);font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
+          <span style="color:#9A6408;font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
         </summary>
         <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">Das Pilotprojekt ist in wenigen Tagen live — ohne IT-Projekt, ohne Schulung. Der vollständige Produktivbetrieb dauert je nach Belegvolumen und ERP-Integration typischerweise 4–8 Wochen. Wir deployen direkt in Ihrem bestehenden Microsoft 365-Tenant.</p>
       </details>
@@ -889,7 +956,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <details style="background:var(--navy-card);border:1px solid var(--border-mid);border-radius:8px;padding:1.5rem;">
         <summary style="font-weight:600;font-size:.97rem;color:var(--white);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
           Funktioniert BelegPilot auch mit DATEV und bestehenden ERP-Systemen wie NEVARIS oder BRZ?
-          <span style="color:var(--accent);font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
+          <span style="color:#9A6408;font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
         </summary>
         <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">Ja. BelegPilot ist nativ mit DATEV, NEVARIS, BRZ, RIB iTWO, Microsoft Dynamics und SAP integrierbar. Die strukturierte Datenübergabe erfolgt per REST API oder DATEV-Schnittstelle — ohne Medienbruch und ohne doppelte Erfassung.</p>
       </details>
@@ -897,7 +964,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <details style="background:var(--navy-card);border:1px solid var(--border-mid);border-radius:8px;padding:1.5rem;">
         <summary style="font-weight:600;font-size:.97rem;color:var(--white);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
           Sind die Daten DSGVO-konform und GoBD-sicher?
-          <span style="color:var(--accent);font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
+          <span style="color:#9A6408;font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
         </summary>
         <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">Alle Daten bleiben ausschließlich in Ihrem eigenen Microsoft 365-Tenant — es gibt keinen Datentransfer zu externen Servern. Die Archivierung in SharePoint ist GoBD-konform mit vollständigem Audit-Trail. Betriebsprüfungssicher ab Tag 1.</p>
       </details>
@@ -905,7 +972,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <details style="background:var(--navy-card);border:1px solid var(--border-mid);border-radius:8px;padding:1.5rem;">
         <summary style="font-weight:600;font-size:.97rem;color:var(--white);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
           Welche Belege kann BelegPilot automatisch verarbeiten?
-          <span style="color:var(--accent);font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
+          <span style="color:#9A6408;font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
         </summary>
         <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">BelegPilot ist speziell für die Baubranche entwickelt und verarbeitet Eingangsrechnungen (inkl. VOB-Schlussrechnungen), Lieferscheine und Wiegekarten für Schüttgut und Aushub. Belege kommen per E-Mail, Scan, Upload oder API-Import an und werden automatisch dem richtigen Bauprojekt und der richtigen Kostenstelle zugeordnet.</p>
       </details>
@@ -913,7 +980,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <details style="background:var(--navy-card);border:1px solid var(--border-mid);border-radius:8px;padding:1.5rem;">
         <summary style="font-weight:600;font-size:.97rem;color:var(--white);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
           Wie viel spart ein Bauunternehmen mit automatisierter Belegverarbeitung konkret?
-          <span style="color:var(--accent);font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
+          <span style="color:#9A6408;font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
         </summary>
         <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">Bei einem mittelständischen Bauunternehmen mit 50 Mitarbeitenden und ca. 320 Belegen pro Monat rechnen wir mit rund 70% Zeitersparnis bei der Belegverarbeitung. Bei versteckten Kosten von rund 46.000 EUR pro Jahr ergibt das ein Einsparpotenzial von ca. 36.000 EUR jährlich — durch eingesparte Personalstunden (bei 30 EUR/Std.), vermiedene Skontoverluste und weniger Fehlerkosten.</p>
       </details>
@@ -921,7 +988,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <details style="background:var(--navy-card);border:1px solid var(--border-mid);border-radius:8px;padding:1.5rem;">
         <summary style="font-weight:600;font-size:.97rem;color:var(--white);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
           Verarbeitet BelegPilot E-Rechnungen im Format XRechnung und ZUGFeRD?
-          <span style="color:var(--accent);font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
+          <span style="color:#9A6408;font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
         </summary>
         <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">Ja. BelegPilot verarbeitet E-Rechnungen im Format XRechnung und ZUGFeRD ebenso wie PDF-Rechnungen und Scans. Seit 2025 müssen alle Unternehmen E-Rechnungen empfangen können, ab 2027 stellen größere Lieferanten schrittweise auf E-Rechnungen um. Mit BelegPilot laufen alle Formate durch denselben Prüf- und Freigabeprozess.</p>
       </details>
@@ -929,7 +996,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <details style="background:var(--navy-card);border:1px solid var(--border-mid);border-radius:8px;padding:1.5rem;">
         <summary style="font-weight:600;font-size:.97rem;color:var(--white);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
           Wie prüft BelegPilot Mengen und Preise auf der Rechnung?
-          <span style="color:var(--accent);font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
+          <span style="color:#9A6408;font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
         </summary>
         <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">BelegPilot gleicht jede Rechnungsposition automatisch ab: Mengen gegen Lieferschein und Wiegekarte, Preise gegen das Angebot und den vereinbarten Listenpreis. Weicht etwas ab, wird die Freigabe gestoppt und der zuständige Bauleiter sieht die Abweichung direkt in Microsoft Teams.</p>
       </details>
@@ -1012,7 +1079,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <footer>
   <div class="footer-inner">
     <div class="footer-brand">
-      <span class="nav-logo">Beleg<span style="color:var(--accent)">Pilot</span></span>
+      <span class="nav-logo">Beleg<span style="color:#9A6408">Pilot</span></span>
       <p>Echtzeit-Kostenkontrolle für jedes Bauprojekt. Entwickelt von Landau4Consulting GmbH, Grünwald.</p>
     </div>
     <div class="footer-col">
