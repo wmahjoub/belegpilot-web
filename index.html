@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BelegPilot – KI-Belegverarbeitung für Bauunternehmen | Rechnungen, Lieferscheine, Wiegekarten automatisieren</title>
-<meta name="description" content="BelegPilot automatisiert Rechnungen, Lieferscheine und Wiegekarten für Bauunternehmen – mit KI direkt in Microsoft 365. GoBD-konform, DATEV-Integration, kostenloser Pilot in wenigen Tagen live.">
+<meta name="description" content="BelegPilot automatisiert Rechnungen, Lieferscheine und Wiegekarten für Bauunternehmen – mit Mengen- und Preisprüfung, XRechnung & ZUGFeRD, direkt in Microsoft 365. GoBD-konform, DATEV-Integration, kostenloser Pilot.">
 <meta name="keywords" content="Belegverarbeitung Baubranche, Rechnungsautomatisierung Bauunternehmen, KI Buchhaltung Bau, Wiegekarten digitalisieren, Lieferscheine automatisieren, Microsoft 365 Baubranche, DATEV Integration, GoBD-konform, BelegPilot, Landau4Consulting">
 <meta name="author" content="Landau4Consulting GmbH">
 <meta name="robots" content="index, follow">
@@ -27,7 +27,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "BelegPilot",
-  "description": "KI-gestützte Belegverarbeitung für Bauunternehmen – Rechnungen, Lieferscheine und Wiegekarten automatisch erfassen, prüfen und archivieren. Direkt in Microsoft 365.",
+  "description": "KI-gestützte Belegverarbeitung für Bauunternehmen – Rechnungen (auch XRechnung und ZUGFeRD), Lieferscheine und Wiegekarten automatisch erfassen, Mengen und Preise gegen Lieferschein, Wiegekarte und Angebot prüfen und GoBD-konform archivieren. Direkt in Microsoft 365.",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Microsoft 365",
   "offers": {
@@ -273,6 +273,74 @@ footer{background:var(--navy-card);padding:3rem 2rem 2rem;color:var(--text-muted
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto;}*{animation:none!important;transition:none!important;}}
 </style>
+<style>
+/* ===== Erweiterungen Nov 2026: Badges, Rechner, Praxisbeispiel, Vergleich ===== */
+.bp-badges{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem;padding:0;}
+.bp-badges li{display:inline-flex;align-items:center;gap:.4rem;font-size:.76rem;font-weight:600;color:var(--text-white);background:rgba(255,255,255,.05);border:1px solid var(--border-mid);border-radius:20px;padding:.3rem .8rem;}
+.bp-badges li::before{content:'✓';color:var(--accent);font-weight:700;}
+.hero-card .stat-row + .stat-row{margin-top:-.25rem;}
+.calc-intro{font-size:.85rem;color:var(--text-muted);margin:-1rem 0 1.25rem;}
+.calc-field{display:block;margin-bottom:.8rem;}
+.calc-field span{display:block;font-size:.8rem;font-weight:600;color:var(--text-white);margin-bottom:.3rem;}
+.calc-field input{width:100%;font:inherit;font-size:1rem;padding:.6rem .75rem;border:1px solid var(--border-mid);border-radius:6px;background:var(--navy-light);color:var(--white);}
+.calc-field input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent);}
+.cost-card .calc-field + .cost-item{margin-top:.75rem;border-top:1px solid var(--border);}
+.calc-saving{margin-top:1rem;background:rgba(232,160,32,.12);border:1px solid rgba(232,160,32,.3);border-radius:6px;padding:.9rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:.85rem;color:var(--text-white);}
+.calc-saving strong{font-family:var(--serif);font-size:1.3rem;color:var(--accent);white-space:nowrap;}
+.calc-note{font-size:.75rem;color:var(--text-muted);margin-top:.75rem;line-height:1.5;}
+.cost-card{scroll-margin-top:90px;}
+.beleg-grid{grid-template-columns:repeat(4,1fr);}
+@media(max-width:1000px){.beleg-grid{grid-template-columns:repeat(2,1fr);}}
+.bp-example-wrap{margin-top:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;background:var(--navy-card);border:1px solid var(--border-mid);border-radius:10px;padding:2rem;}
+.bp-example-title{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--white);line-height:1.3;margin-bottom:.75rem;}
+.bp-example-text{font-size:.9rem;color:var(--text-muted);line-height:1.7;}
+.bp-example{background:var(--navy);border:1px solid var(--border-mid);border-radius:8px;padding:1rem 1.1rem;font-size:.86rem;}
+.bp-example-head{color:var(--white);font-weight:700;margin-bottom:.6rem;display:flex;align-items:center;gap:.5rem;}
+.bp-example-head span{font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(232,160,32,.18);color:var(--accent);border-radius:3px;padding:.1rem .45rem;}
+.bp-example-row{display:flex;justify-content:space-between;gap:1rem;color:var(--text-muted);padding:.4rem 0;border-top:1px solid var(--border);}
+.bp-example-row strong{color:var(--white);font-weight:600;text-align:right;}
+.bp-example-alert strong{color:var(--accent);}
+.bp-h3{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--white);margin:3rem 0 1rem;}
+.bp-compare-scroll{overflow-x:auto;}
+.bp-compare{width:100%;border-collapse:separate;border-spacing:0;font-size:.88rem;background:var(--navy-mid);border:1px solid var(--border-mid);border-radius:8px;overflow:hidden;}
+.bp-compare th,.bp-compare td{padding:.85rem 1rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);line-height:1.5;}
+.bp-compare tbody tr:last-child th,.bp-compare tbody tr:last-child td{border-bottom:none;}
+.bp-compare thead th{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);background:var(--navy-card);}
+.bp-compare tbody th{font-weight:600;color:var(--white);width:26%;}
+.bp-compare td{color:var(--text-muted);}
+.bp-compare .bp-col-us{background:rgba(232,160,32,.10);color:var(--white);font-weight:600;}
+.bp-compare thead .bp-col-us{color:var(--accent);}
+@media(max-width:768px){
+  .bp-example-wrap{grid-template-columns:1fr;gap:1.5rem;padding:1.5rem;}
+  .bp-example-row{flex-direction:column;gap:.1rem;}
+  .bp-example-row strong{text-align:left;}
+  .bp-compare{font-size:.8rem;}
+  .bp-compare th,.bp-compare td{padding:.6rem .6rem;}
+  .calc-saving{flex-direction:column;align-items:flex-start;}
+}
+@media(max-width:600px){.beleg-grid{grid-template-columns:1fr;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var ids = ['calc-belege', 'calc-min', 'calc-rate'];
+  var els = ids.map(function (id) { return document.getElementById(id); });
+  if (els.some(function (e) { return !e; })) return;
+  var fmt = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
+  var SKONTO = 8400, FEHLER = 3200;
+  function calc() {
+    var v = els.map(function (e) { return Math.max(0, parseFloat(e.value) || 0); });
+    var hours = v[0] * v[1] / 60;
+    var personal = hours * v[2] * 12;
+    var total = personal + SKONTO + FEHLER;
+    document.getElementById('calc-hours').textContent = fmt.format(hours) + ' Std.';
+    document.getElementById('calc-personal').textContent = '~ ' + fmt.format(personal) + ' EUR';
+    document.getElementById('calc-total').textContent = '~ ' + fmt.format(Math.round(total / 1000) * 1000) + ' EUR';
+    document.getElementById('calc-saving').textContent = '~ ' + fmt.format(Math.round(personal * 0.7 / 100) * 100) + ' EUR/Jahr';
+  }
+  els.forEach(function (e) { e.addEventListener('input', calc); });
+  calc();
+});
+</script>
 </head>
 <body>
 <nav>
@@ -306,8 +374,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
       <p class="hero-sub">Rechnungen, Lieferscheine, Wiegekarten — alles automatisch erfasst, dem richtigen Bauprojekt zugeordnet und revisionssicher archiviert. Direkt in Microsoft 365 – ohne Suchen, Scannen oder Hinterherlaufen.</p>
       <div class="hero-buttons">
         <a href="#onboarding" class="btn-primary">Kostenloses Pilotprojekt starten</a>
-        <a href="#how" class="btn-outline">So funktioniert es</a>
+        <a href="#rechner" class="btn-outline">Ersparnis berechnen</a>
       </div>
+      <ul class="bp-badges" aria-label="Eigenschaften">
+        <li>GoBD-konform</li><li>DSGVO-konform</li><li>E-Rechnung-ready</li><li>Entwickelt in Deutschland</li>
+      </ul>
     </div>
     <div class="hero-card">
       <div class="hero-card-title">Typisches Bauunternehmen — vorher vs. nachher</div>
@@ -316,11 +387,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
         <div class="stat-box accent"><div class="stat-num">70%</div><div class="stat-label">Zeitersparnis mit KI</div></div>
         <div class="stat-box accent"><div class="stat-num">0%</div><div class="stat-label">verpasste Skonto-Fristen</div></div>
       </div>
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-num">~99%</div><div class="stat-label">Erkennungs&shy;genauigkeit</div></div>
+        <div class="stat-box"><div class="stat-num">100+</div><div class="stat-label">Belege pro Tag</div></div>
+        <div class="stat-box"><div class="stat-num">0</div><div class="stat-label">externe Server</div></div>
+      </div>
       <div class="process-steps">
-        <div class="process-step"><div class="step-dot">1</div>Rechnung &amp; Lieferschein automatisch erkannt</div>
-        <div class="process-step"><div class="step-dot">2</div>Freigabe direkt in Teams — auch mobil</div>
-        <div class="process-step"><div class="step-dot">3</div>Revisionssichere Ablage in SharePoint</div>
-        <div class="process-step"><div class="step-dot">4</div>Übergabe an DATEV oder ERP</div>
+        <div class="process-step"><div class="step-dot">1</div>Rechnung &amp; Lieferschein automatisch erkannt — auch XRechnung &amp; ZUGFeRD</div>
+        <div class="process-step"><div class="step-dot">2</div>Menge &amp; Preis geprüft — gegen Lieferschein, Wiegekarte &amp; Angebot</div>
+        <div class="process-step"><div class="step-dot">3</div>Freigabe direkt in Teams — auch mobil</div>
+        <div class="process-step"><div class="step-dot">4</div>Revisionssichere Ablage in SharePoint</div>
+        <div class="process-step"><div class="step-dot">5</div>Übergabe an DATEV oder ERP</div>
       </div>
     </div>
   </div>
@@ -348,19 +425,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
           <li class="pain-item"><div class="pain-num">1</div><div class="pain-text"><strong>Belege aus allen Kanälen</strong>Rechnungen, Lieferscheine, Wiegekarten — jede Baustelle ein anderer Prozess.</div></li>
           <li class="pain-item"><div class="pain-num">2</div><div class="pain-text"><strong>Freigaben verzögern sich</strong>Bauleiter sind vor Ort — keine Zeit für Papierprüfung im Büro.</div></li>
           <li class="pain-item"><div class="pain-num">3</div><div class="pain-text"><strong>Skonto-Fristen werden verpasst</strong>Bis die Rechnung genehmigt ist, ist die 2%-Frist längst abgelaufen.</div></li>
-          <li class="pain-item"><div class="pain-num">4</div><div class="pain-text"><strong>Keine Echtzeit-Kostenkontrolle</strong>Welche Baustelle hat welche Kosten? Niemand hat den Überblick in Echtzeit.</div></li>
+          <li class="pain-item"><div class="pain-num">4</div><div class="pain-text"><strong>Falsche Mengen und Preise rutschen durch</strong>Mehrmengen gegenüber dem Lieferschein oder Preise über dem Angebot fallen im Tagesgeschäft kaum auf.</div></li>
+          <li class="pain-item"><div class="pain-num">5</div><div class="pain-text"><strong>Keine Echtzeit-Kostenkontrolle</strong>Welche Baustelle hat welche Kosten? Niemand hat den Überblick in Echtzeit.</div></li>
         </ul>
       </div>
       <div>
-        <div class="cost-card">
-          <h3>Was manuelle Belege ein Bauunternehmen kosten</h3>
-          <div class="cost-item"><span class="cost-label">Belege/Monat (50 MA)</span><span class="cost-val">320</span></div>
-          <div class="cost-item"><span class="cost-label">Bearbeitungszeit pro Beleg</span><span class="cost-val">18 min</span></div>
-          <div class="cost-item"><span class="cost-label">Monatlicher Personalaufwand</span><span class="cost-val">96 Std.</span></div>
-          <div class="cost-item"><span class="cost-label">Personalkosten/Jahr (à 30 EUR/Std.)</span><span class="cost-val">~ 34.560 EUR</span></div>
-          <div class="cost-item"><span class="cost-label">Verpasste Skonti/Jahr</span><span class="cost-val">~ 8.400 EUR</span></div>
-          <div class="cost-item"><span class="cost-label">Fehlerkosten &amp; Korrekturen</span><span class="cost-val">~ 3.200 EUR</span></div>
-          <div class="cost-total"><span class="cost-label">Versteckte Kosten gesamt/Jahr</span><span class="cost-val">~ 46.000 EUR</span></div>
+        <div class="cost-card" id="rechner">
+          <h3>Was manuelle Belege Ihr Unternehmen kosten</h3>
+          <p class="calc-intro">Tragen Sie Ihre Werte ein — die Rechnung passt sich sofort an.</p>
+          <label class="calc-field"><span>Belege pro Monat</span><input type="number" id="calc-belege" value="320" min="10" max="20000" step="10" inputmode="numeric"></label>
+          <label class="calc-field"><span>Bearbeitungszeit pro Beleg (Minuten)</span><input type="number" id="calc-min" value="18" min="1" max="120" step="1" inputmode="numeric"></label>
+          <label class="calc-field"><span>Stundensatz Buchhaltung (EUR)</span><input type="number" id="calc-rate" value="30" min="10" max="200" step="5" inputmode="numeric"></label>
+          <div class="cost-item"><span class="cost-label">Monatlicher Personalaufwand</span><span class="cost-val" id="calc-hours">96 Std.</span></div>
+          <div class="cost-item"><span class="cost-label">Personalkosten/Jahr</span><span class="cost-val" id="calc-personal">~ 34.560 EUR</span></div>
+          <div class="cost-item"><span class="cost-label">Verpasste Skonti/Jahr (Schätzung)</span><span class="cost-val">~ 8.400 EUR</span></div>
+          <div class="cost-item"><span class="cost-label">Fehlerkosten &amp; Korrekturen (Schätzung)</span><span class="cost-val">~ 3.200 EUR</span></div>
+          <div class="cost-total"><span class="cost-label">Versteckte Kosten gesamt/Jahr</span><span class="cost-val" id="calc-total">~ 46.000 EUR</span></div>
+          <div class="calc-saving"><span>Mit BelegPilot sparen Sie allein beim Personalaufwand (70&nbsp;%)</span><strong id="calc-saving">~ 24.200 EUR/Jahr</strong></div>
+          <p class="calc-note">Schätzung. Skonti und Fehlerkosten sind Erfahrungswerte für ca. 50 Mitarbeitende. Ihre genauen Werte ermitteln wir im kostenlosen Pilotprojekt.</p>
         </div>
       </div>
     </div>
@@ -370,11 +452,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
   <div class="section-inner">
     <div class="section-label">Speziell für den Bau</div>
     <h2 class="section-title">Alle Bau-Belege — ein System</h2>
-    <p class="section-sub">BelegPilot erkennt und verarbeitet automatisch alle Belegtypen, die auf Baustellen anfallen.</p>
+    <p class="section-sub">BelegPilot erkennt und verarbeitet automatisch alle Belegtypen, die auf Baustellen anfallen — und prüft sie gegeneinander.</p>
     <div class="beleg-grid">
-      <div class="beleg-card"><div class="beleg-num">01</div><h4>Eingangsrechnungen</h4><p>Von Subunternehmern, Lieferanten und Nachunternehmern — inklusive VOB-Schlussrechnungen mit automatischem Mengenabgleich.</p><span class="beleg-tag">VOB-konform</span></div>
+      <div class="beleg-card"><div class="beleg-num">01</div><h4>Eingangsrechnungen</h4><p>Von Subunternehmern, Lieferanten und Nachunternehmern — als PDF, Scan, XRechnung oder ZUGFeRD, inklusive VOB-Schlussrechnungen mit automatischem Mengenabgleich.</p><span class="beleg-tag">E-Rechnung-ready</span></div>
       <div class="beleg-card"><div class="beleg-num">02</div><h4>Lieferscheine</h4><p>Automatische Erfassung und Zuordnung zum Bauvorhaben. Abgleich mit Bestellungen — lückenlose Dokumentation jeder Lieferung.</p><span class="beleg-tag">Automatisch erfasst</span></div>
       <div class="beleg-card"><div class="beleg-num">03</div><h4>Wiegekarten</h4><p>Wiegekarten für Schüttgut, Aushub und Materiallieferungen werden digitalisiert und direkt der richtigen Kostenstelle zugeordnet.</p><span class="beleg-tag">Bau-spezifisch</span></div>
+      <div class="beleg-card"><div class="beleg-num">04</div><h4>Angebote &amp; Preislisten</h4><p>Jeder Rechnungspreis wird automatisch gegen das Angebot und den vereinbarten Listenpreis geprüft. Abweichungen stoppen die Freigabe, bevor zu viel bezahlt wird.</p><span class="beleg-tag">Preisprüfung</span></div>
     </div>
   </div>
 </section>
@@ -384,10 +467,23 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
     <h2 class="section-title">Automatische Belegverarbeitung in vier Schritten — vollständig in Microsoft 365</h2>
     <p class="section-sub">Direkt in Ihrer bestehenden Microsoft 365-Umgebung. Kein neues Tool, keine Schulung, keine IT-Projekte.</p>
     <div class="steps-grid">
-      <div class="step-card"><div class="step-num">01</div><h4>Eingang &amp; Erkennung</h4><p>Belege kommen zentral an. Die KI liest Lieferant, Betrag, Kostenstelle und Belegtyp automatisch aus.</p></div>
+      <div class="step-card"><div class="step-num">01</div><h4>Erkennung &amp; Prüfung</h4><p>Die KI liest Lieferant, Betrag, Kostenstelle und Belegtyp aus und prüft Mengen gegen Lieferschein und Wiegekarte, Preise gegen Angebot und Listenpreis.</p></div>
       <div class="step-card"><div class="step-num">02</div><h4>Freigabe in Teams</h4><p>Der Bauleiter erhält eine Teams-Benachrichtigung und genehmigt mit einem Klick — auch mobil vom Smartphone.</p></div>
       <div class="step-card"><div class="step-num">03</div><h4>Archivierung in SharePoint</h4><p>Belege werden automatisch nach Projekt und Kostenstelle abgelegt — GoBD-konform und durchsuchbar.</p></div>
       <div class="step-card"><div class="step-num">04</div><h4>Übergabe an DATEV</h4><p>Strukturierte Übergabe an DATEV, Lexoffice oder Ihr ERP — kein doppeltes Erfassen, kein Medienbruch.</p></div>
+    </div>
+    <div class="bp-example-wrap">
+      <div>
+        <div class="section-label" style="margin-bottom:.5rem;">Praxisbeispiel</div>
+        <h3 class="bp-example-title">So erkennt BelegPilot Abweichungen — bevor bezahlt wird</h3>
+        <p class="bp-example-text">Eine Rechnung über Schotter kommt an. BelegPilot vergleicht sie automatisch mit dem Lieferschein und dem Angebot — und stoppt die Freigabe, weil Menge und Preis nicht stimmen. Der Bauleiter sieht die Abweichung direkt in Teams.</p>
+      </div>
+      <div class="bp-example" aria-label="Beispiel einer erkannten Abweichung">
+        <div class="bp-example-head"><span>Beispiel</span>Schotter 0/32: 2 Abweichungen</div>
+        <div class="bp-example-row"><span>Menge</span><strong>Lieferschein 12,0 t · Rechnung 14,0 t</strong></div>
+        <div class="bp-example-row"><span>Preis</span><strong>Angebot 18,50 €/t · Rechnung 21,00 €/t</strong></div>
+        <div class="bp-example-row bp-example-alert"><span>Ergebnis</span><strong>+2,0 t und +2,50 €/t → Freigabe gestoppt</strong></div>
+      </div>
     </div>
   </div>
 </section>
@@ -685,6 +781,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
         <div class="compare-item"><div class="ci-dot">x</div>Wiegekarten manuell erfasst</div>
         <div class="compare-item"><div class="ci-dot">x</div>Kein Überblick über offene Rechnungen</div>
         <div class="compare-item"><div class="ci-dot">x</div>Skonti werden regelmäßig verpasst</div>
+        <div class="compare-item"><div class="ci-dot">x</div>Mengen und Preise nur stichprobenartig geprüft</div>
         <div class="compare-item"><div class="ci-dot">x</div>Kostenstellen falsch zugeordnet</div>
         <div class="compare-item"><div class="ci-dot">x</div>Papierarchiv oder chaotische Ordner</div>
         <div class="compare-item"><div class="ci-dot">x</div>Keine Echtzeit-Kostenkontrolle</div>
@@ -696,11 +793,26 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
         <div class="compare-item"><div class="ci-dot">✓</div>Wiegekarten digital und zugeordnet</div>
         <div class="compare-item"><div class="ci-dot">✓</div>Echtzeit-Statusübersicht nach Projekt</div>
         <div class="compare-item"><div class="ci-dot">✓</div>Automatische Skonto-Eskalation</div>
+        <div class="compare-item"><div class="ci-dot">✓</div>Jede Menge und jeder Preis automatisch geprüft</div>
         <div class="compare-item"><div class="ci-dot">✓</div>KI-gestützte Kostenstellen-Zuordnung</div>
         <div class="compare-item"><div class="ci-dot">✓</div>GoBD-konforme SharePoint-Ablage</div>
         <div class="compare-item"><div class="ci-dot">✓</div>Projektkosten sofort sichtbar</div>
         <div class="compare-item"><div class="ci-dot">✓</div>Vollständige Prüfprotokolle</div>
       </div>
+    </div>
+    <h3 class="bp-h3">Und im Vergleich zu klassischer Rechnungssoftware?</h3>
+    <div class="bp-compare-scroll">
+      <table class="bp-compare">
+        <thead><tr><th scope="col"></th><th scope="col">Typische Rechnungs&shy;software</th><th scope="col" class="bp-col-us">BelegPilot</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Wo liegen Ihre Daten?</th><td>In der Cloud des Anbieters</td><td class="bp-col-us">Im eigenen Microsoft-365-Tenant</td></tr>
+          <tr><th scope="row">Abgleich</th><td>Meist Rechnung ↔ Bestellung</td><td class="bp-col-us">Rechnung ↔ Lieferschein ↔ Wiegekarte</td></tr>
+          <tr><th scope="row">Preisprüfung</th><td>Meist manuell durch die Buchhaltung</td><td class="bp-col-us">Automatisch gegen Angebot &amp; Listenpreis</td></tr>
+          <tr><th scope="row">Zuordnung</th><td>Allgemeine Kontierung</td><td class="bp-col-us">Automatisch nach Bauvorhaben &amp; Kostenstelle</td></tr>
+          <tr><th scope="row">Freigabe</th><td>Eigene App oder eigenes Portal</td><td class="bp-col-us">Direkt in Microsoft Teams</td></tr>
+          <tr><th scope="row">Ablage</th><td>Archiv beim Anbieter</td><td class="bp-col-us">GoBD-konform in Ihrem SharePoint</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </section>
@@ -806,6 +918,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
         <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">Bei einem mittelständischen Bauunternehmen mit 50 Mitarbeitenden und ca. 320 Belegen pro Monat rechnen wir mit rund 70% Zeitersparnis bei der Belegverarbeitung. Bei versteckten Kosten von rund 46.000 EUR pro Jahr ergibt das ein Einsparpotenzial von ca. 36.000 EUR jährlich — durch eingesparte Personalstunden (bei 30 EUR/Std.), vermiedene Skontoverluste und weniger Fehlerkosten.</p>
       </details>
 
+      <details style="background:var(--navy-card);border:1px solid var(--border-mid);border-radius:8px;padding:1.5rem;">
+        <summary style="font-weight:600;font-size:.97rem;color:var(--white);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+          Verarbeitet BelegPilot E-Rechnungen im Format XRechnung und ZUGFeRD?
+          <span style="color:var(--accent);font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
+        </summary>
+        <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">Ja. BelegPilot verarbeitet E-Rechnungen im Format XRechnung und ZUGFeRD ebenso wie PDF-Rechnungen und Scans. Seit 2025 müssen alle Unternehmen E-Rechnungen empfangen können, ab 2027 stellen größere Lieferanten schrittweise auf E-Rechnungen um. Mit BelegPilot laufen alle Formate durch denselben Prüf- und Freigabeprozess.</p>
+      </details>
+
+      <details style="background:var(--navy-card);border:1px solid var(--border-mid);border-radius:8px;padding:1.5rem;">
+        <summary style="font-weight:600;font-size:.97rem;color:var(--white);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+          Wie prüft BelegPilot Mengen und Preise auf der Rechnung?
+          <span style="color:var(--accent);font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
+        </summary>
+        <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">BelegPilot gleicht jede Rechnungsposition automatisch ab: Mengen gegen Lieferschein und Wiegekarte, Preise gegen das Angebot und den vereinbarten Listenpreis. Weicht etwas ab, wird die Freigabe gestoppt und der zuständige Bauleiter sieht die Abweichung direkt in Microsoft Teams.</p>
+      </details>
+
     </div>
   </div>
 </section>
@@ -860,6 +988,22 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Bei einem mittelständischen Bauunternehmen mit 50 Mitarbeitenden und ca. 320 Belegen pro Monat rechnen wir mit rund 70% Zeitersparnis und einem Einsparpotenzial von ca. 36.000 EUR pro Jahr bei versteckten Kosten von rund 46.000 EUR."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Verarbeitet BelegPilot E-Rechnungen im Format XRechnung und ZUGFeRD?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. BelegPilot verarbeitet E-Rechnungen im Format XRechnung und ZUGFeRD ebenso wie PDF-Rechnungen und Scans. Seit 2025 müssen alle Unternehmen E-Rechnungen empfangen können, ab 2027 stellen größere Lieferanten schrittweise auf E-Rechnungen um. Mit BelegPilot laufen alle Formate durch denselben Prüf- und Freigabeprozess."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie prüft BelegPilot Mengen und Preise auf der Rechnung?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "BelegPilot gleicht jede Rechnungsposition automatisch ab: Mengen gegen Lieferschein und Wiegekarte, Preise gegen das Angebot und den vereinbarten Listenpreis. Weicht etwas ab, wird die Freigabe gestoppt und der zuständige Bauleiter sieht die Abweichung direkt in Microsoft Teams."
       }
     }
   ]
