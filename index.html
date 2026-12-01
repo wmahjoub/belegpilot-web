@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BelegPilot – KI-Belegverarbeitung für Bauunternehmen | Rechnungen, Lieferscheine, Wiegekarten automatisieren</title>
-<meta name="description" content="BelegPilot automatisiert Rechnungen, Lieferscheine und Wiegekarten für Bauunternehmen – mit Mengen- und Preisprüfung, XRechnung & ZUGFeRD, direkt in Microsoft 365. GoBD-konform, DATEV-Integration, kostenloser Pilot.">
+<meta name="description" content="BelegPilot prüft Preise gegen Ihr Angebot, Mengen gegen Lieferschein und Wiegekarte und ordnet jeden Beleg Projekt und Kostenstelle zu – in Microsoft 365.">
 <meta name="keywords" content="Belegverarbeitung Baubranche, Rechnungsautomatisierung Bauunternehmen, KI Buchhaltung Bau, Wiegekarten digitalisieren, Lieferscheine automatisieren, Microsoft 365 Baubranche, DATEV Integration, GoBD-konform, BelegPilot, Landau4Consulting">
 <meta name="author" content="Landau4Consulting GmbH">
 <meta name="robots" content="index, follow">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://belegpilot.ai/">
 <meta property="og:title" content="BelegPilot – KI-Belegverarbeitung für Bauunternehmen">
-<meta property="og:description" content="Rechnungen, Lieferscheine und Wiegekarten vollautomatisch verarbeiten – direkt in Microsoft 365. Kostenloser Pilot in wenigen Tagen live.">
+<meta property="og:description" content="Jeder Preis gegen Ihr Angebot geprüft, jeder Beleg auf dem richtigen Projekt und der richtigen Kostenstelle – direkt in Microsoft 365. Kostenloser Pilot in wenigen Tagen live.">
 <meta property="og:locale" content="de_DE">
 <meta property="og:site_name" content="BelegPilot">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,13 +21,13 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://belegpilot.ai/assets/images/og-image.png">
 <meta name="twitter:title" content="BelegPilot – KI-Belegverarbeitung für Bauunternehmen">
-<meta name="twitter:description" content="Rechnungen, Lieferscheine und Wiegekarten vollautomatisch verarbeiten – direkt in Microsoft 365.">
+<meta name="twitter:description" content="Rechnungen, Lieferscheine und Wiegekarten automatisch verarbeiten – direkt in Microsoft 365.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "BelegPilot",
-  "description": "KI-gestützte Belegverarbeitung für Bauunternehmen – Rechnungen (auch XRechnung und ZUGFeRD), Lieferscheine und Wiegekarten automatisch erfassen, Mengen und Preise gegen Lieferschein, Wiegekarte und Angebot prüfen und GoBD-konform archivieren. Direkt in Microsoft 365.",
+  "description": "KI-gestützte Belegverarbeitung für Bauunternehmen – Rechnungen (auch XRechnung und ZUGFeRD), Lieferscheine und Wiegekarten automatisch erfassen, Mengen gegen Lieferschein und Wiegekarte, Preise gegen Angebot und Preisliste prüfen, jedem Projekt und jeder Kostenstelle zuordnen und GoBD-konform archivieren. Direkt in Microsoft 365.",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Microsoft 365",
   "offers": {
@@ -408,15 +408,124 @@ footer .nav-logo span{color:#E8A020!important;}
 .footer-col h5{color:#8A98A6;}
 .footer-col a,.footer-bottom,.footer-bottom a,.footer-brand p{color:#A9B6C3;}
 </style>
+<style>
+.onboarding{background:#F7F9FB;border-top:1px solid #E8EDF2;border-bottom:1px solid #E8EDF2;}
+.microsoft{background:#FFFFFF;}
+.integ-row{margin-top:2.5rem;padding-top:2rem;border-top:1px solid #E8EDF2;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;}
+.integ-label{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#9A6408;margin-right:.75rem;}
+.integ{display:inline-block;padding:.35rem .8rem;border-radius:6px;background:#FFFFFF;border:1px solid #DCE3EA;font-size:.82rem;font-weight:600;color:#0D1B2A;}
+</style>
+<style>
+.pp-wrap{margin-top:3rem;padding-top:2.5rem;border-top:1px solid #E8EDF2;scroll-margin-top:90px;}
+.pp-title{font-family:var(--serif);font-size:clamp(1.4rem,2.4vw,1.8rem);font-weight:700;color:#0D1B2A;line-height:1.25;max-width:760px;}
+.pp-lead{margin-top:.75rem;font-size:.95rem;line-height:1.7;color:#4A5A6A;max-width:720px;}
+.pp-grid{margin-top:1.75rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+.pp-card{background:#FFFFFF;border:1px solid #DCE3EA;border-top:3px solid #E8A020;border-radius:10px;padding:1.4rem 1.4rem 1.2rem;}
+.pp-num{width:30px;height:30px;border-radius:50%;background:#FCEFD6;color:#9A6408;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;margin-bottom:.8rem;}
+.pp-card h4{font-size:1rem;font-weight:700;color:#0D1B2A;margin-bottom:.6rem;}
+.pp-card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem;}
+.pp-card li{position:relative;padding-left:1.1rem;font-size:.88rem;line-height:1.55;color:#4A5A6A;}
+.pp-card li::before{content:'';position:absolute;left:0;top:.55rem;width:6px;height:6px;border-radius:50%;background:#E8A020;}
+.pp-table-wrap{margin-top:1.5rem;background:#FFFFFF;border:1px solid #DCE3EA;border-radius:10px;padding:1.25rem 1.4rem;}
+.pp-table-head{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:.95rem;color:#0D1B2A;margin-bottom:.9rem;}
+.pp-table-head span{font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;background:#FCEFD6;color:#9A6408;border-radius:3px;padding:.1rem .45rem;}
+.pp-scroll{overflow-x:auto;}
+.pp-table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px;}
+.pp-table th{text-align:left;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B7C8D;padding:.5rem .6rem;border-bottom:1px solid #DCE3EA;}
+.pp-table td{padding:.65rem .6rem;border-bottom:1px solid #E8EDF2;color:#2A3A4A;}
+.pp-table tbody tr:last-child td{border-bottom:none;}
+.pp-bad{display:inline-block;background:#FDE7E9;color:#A4262C;font-size:.78rem;font-weight:600;padding:.15rem .55rem;border-radius:10px;white-space:nowrap;}
+.pp-ok{display:inline-block;background:#E3F6EC;color:#166534;font-size:.78rem;font-weight:600;padding:.15rem .55rem;border-radius:10px;white-space:nowrap;}
+.pp-foot{margin-top:.9rem;font-size:.88rem;font-weight:600;color:#B42318;}
+@media(max-width:900px){.pp-grid{grid-template-columns:1fr;}}
+@media(max-width:600px){
+.pp-table{min-width:0;}
+.pp-table thead{display:none;}
+.pp-table tr{display:grid;grid-template-columns:1fr 1fr;gap:.25rem .75rem;padding:.75rem 0;border-bottom:1px solid #E8EDF2;}
+.pp-table tbody tr:last-child{border-bottom:none;}
+.pp-table td{border:none;padding:0;font-size:.85rem;}
+.pp-table td::before{content:attr(data-label);display:block;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B7C8D;}
+.pp-table td:first-child{grid-column:1/-1;font-weight:700;color:#0D1B2A;}
+.pp-table td:first-child::before{display:none;}
+.pp-table td:last-child{grid-column:1/-1;margin-top:.2rem;}
+.pp-table td:last-child::before{display:none;}
+}
+</style>
+<style>
+.herz{background:#FFFFFF;padding:6rem 2rem;border-top:1px solid #E8EDF2;}
+.herz .section-inner{max-width:1100px;margin:0 auto;}
+.herz-pillars{margin-top:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.herz-pillar{display:flex;flex-direction:column;gap:.35rem;text-decoration:none;background:#FEF6E7;border:1px solid #F3D9A4;border-radius:12px;padding:1.4rem 1.5rem;transition:box-shadow .2s,border-color .2s;}
+.herz-pillar:hover{border-color:#E8A020;box-shadow:0 8px 24px rgba(13,27,42,.08);}
+.herz-pillar strong{font-family:var(--serif);font-size:1.3rem;color:#0D1B2A;line-height:1.25;}
+.herz-pillar span:last-child{font-size:.92rem;color:#4A5A6A;line-height:1.6;}
+.herz-n{width:30px;height:30px;border-radius:50%;background:#E8A020;color:#0D1B2A;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;margin-bottom:.3rem;}
+.pp-first{margin-top:3rem;}
+.pp-kicker{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#9A6408;margin-bottom:.6rem;}
+.pp-kicker span{width:22px;height:22px;border-radius:50%;background:#E8A020;color:#0D1B2A;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;letter-spacing:0;}
+.pp-foot-ok{color:#166534;}
+@media(max-width:768px){.herz{padding:4rem 1.25rem;}.herz-pillars{grid-template-columns:1fr;}}
+@media(max-width:600px){#zuordnung .pp-table td:last-child{grid-column:auto;margin-top:0;}#zuordnung .pp-table td:last-child::before{display:block;}}
+</style>
+<style>
+.sp-mock{margin-top:1.5rem;background:#FFFFFF;border:1px solid #E1DFDD;border-radius:10px;overflow:hidden;font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,'Helvetica Neue',sans-serif;box-shadow:0 6px 24px rgba(13,27,42,.08);color:#323130;}
+.sp-top{display:flex;align-items:center;gap:.7rem;padding:.8rem 1.2rem;border-bottom:1px solid #EDEBE9;}
+.sp-site{width:32px;height:32px;border-radius:6px;background:#0D1B2A;color:#E8A020;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600;}
+.sp-sitename{font-size:1.05rem;font-weight:600;}
+.sp-bsp{margin-left:auto;font-size:.72rem;color:#8A8886;}
+.sp-cmd{display:flex;flex-wrap:wrap;align-items:center;gap:1.3rem;padding:.55rem 1.2rem;background:#FAF9F8;border-bottom:1px solid #EDEBE9;font-size:.82rem;}
+.sp-cmd span{display:inline-flex;align-items:center;gap:.35rem;}
+.sp-filter{margin-left:auto;color:#605E5C;}
+.sp-title{padding:1rem 1.2rem .4rem;font-size:1.15rem;font-weight:600;}
+.sp-head,.sp-row{display:flex;align-items:center;padding:0 1.2rem;}
+.sp-head{font-size:.78rem;font-weight:600;color:#605E5C;border-bottom:1px solid #EDEBE9;padding-top:.55rem;padding-bottom:.55rem;}
+.sp-row{font-size:.86rem;border-bottom:1px solid #F3F2F1;padding-top:.6rem;padding-bottom:.6rem;}
+.sp-c{padding:0 .5rem;min-width:0;}
+.sp-pos{flex:0 0 46px;color:#605E5C;}
+.sp-art{flex:1 1 auto;}
+.sp-row .sp-art{color:#0F6CBD;font-weight:600;}
+.sp-num{flex:0 0 120px;}
+.sp-diff{font-weight:600;}
+.sp-st{flex:0 0 200px;}
+.sp-pill{display:inline-block;padding:.12rem .6rem;border-radius:12px;font-size:.75rem;font-weight:600;white-space:nowrap;}
+.sp-sum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;padding:.8rem 1.2rem;background:#FAF9F8;font-size:.85rem;font-weight:600;}
+@media(max-width:760px){
+.sp-hide{display:none!important;}
+.sp-head{display:none;}
+.sp-row{flex-wrap:wrap;row-gap:.35rem;padding:.8rem 1rem;}
+.sp-pos{flex:0 0 32px;padding:0;}
+.sp-art{flex:0 0 calc(100% - 32px);padding:0;}
+.sp-num{flex:0 0 33.33%;padding:0;font-size:.82rem;}
+.sp-row .sp-num::before{content:attr(data-label);display:block;font-size:.66rem;font-weight:600;color:#8A8886;text-transform:uppercase;letter-spacing:.04em;}
+.sp-st{flex:0 0 100%;padding:0;}
+}
+.usp{background:#0D1B2A;padding:4.5rem 2rem;}
+.usp-inner{max-width:1100px;margin:0 auto;}
+.usp-label{color:#F5C05A;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.8rem;}
+.usp h2{font-family:var(--serif);font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.15;color:#FFFFFF;font-weight:700;max-width:820px;}
+.usp h2 em{font-style:normal;color:#E8A020;}
+.usp-grid{margin-top:2.2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
+.usp-card{background:#162535;border:1px solid rgba(255,255,255,.10);border-top:3px solid #E8A020;border-radius:12px;padding:1.4rem 1.3rem;display:flex;flex-direction:column;}
+.usp-n{font-family:var(--serif);font-size:1.6rem;font-weight:700;color:#E8A020;line-height:1;margin-bottom:.7rem;}
+.usp-card h3{font-family:var(--serif);font-size:1.15rem;line-height:1.3;color:#FFFFFF;margin-bottom:.6rem;}
+.usp-card p{font-size:.9rem;line-height:1.6;color:rgba(255,255,255,.78);flex:1;}
+.usp-vs{margin-top:1rem;padding-top:.8rem;border-top:1px dashed rgba(255,255,255,.16);font-size:.8rem;line-height:1.5;color:rgba(255,255,255,.55);}
+.usp-vs b{color:rgba(255,255,255,.72);font-weight:600;}
+.usp-more{display:inline-block;margin-top:1.8rem;color:#F5C05A;font-weight:600;text-decoration:none;font-size:.95rem;}
+.usp-more:hover{text-decoration:underline;}
+@media(max-width:960px){.usp-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.usp{padding:3.5rem 1.25rem;}.usp-grid{grid-template-columns:1fr;}}
+</style>
 </head>
 <body>
 <nav>
   <a href="#" class="nav-logo" style="text-decoration:none;" aria-label="BelegPilot – nach oben">Beleg<span>Pilot</span></a>
   <ul class="nav-links">
     <li><a href="#problem">Das Problem</a></li>
+    <li><a href="#herz">Preisprüfung &amp; Zuordnung</a></li>
     <li><a href="#how">So funktioniert es</a></li>
-    <li><a href="#onboarding">Pilotprojekt</a></li>
     <li><a href="#vorteile">Vorteile</a></li>
+    <li><a href="#onboarding">Pilotprojekt</a></li>
     <li><a href="#faq">FAQ</a></li>
     <li><a href="#kontakt" class="nav-cta">Beratung buchen</a></li>
   </ul>
@@ -426,9 +535,10 @@ footer .nav-logo span{color:#E8A020!important;}
 </nav>
 <div class="mobile-menu" id="mobile-menu">
   <a href="#problem" onclick="closeMobileMenu()">Das Problem</a>
+  <a href="#herz" onclick="closeMobileMenu()">Preisprüfung &amp; Zuordnung</a>
   <a href="#how" onclick="closeMobileMenu()">So funktioniert es</a>
-  <a href="#onboarding" onclick="closeMobileMenu()">Pilotprojekt</a>
   <a href="#vorteile" onclick="closeMobileMenu()">Vorteile</a>
+  <a href="#onboarding" onclick="closeMobileMenu()">Pilotprojekt</a>
   <a href="#faq" onclick="closeMobileMenu()">FAQ</a>
   <a href="#kontakt" class="mob-cta" onclick="closeMobileMenu()">Beratung buchen</a>
 </div>
@@ -438,7 +548,7 @@ footer .nav-logo span{color:#E8A020!important;}
       <div class="hero-eyebrow">KI-Automatisierung für die Baubranche</div>
       <h1>Vom Beleg-Chaos zur <em>Echtzeit-Kostenkontrolle</em> für jedes Bauprojekt</h1>
       <p class="hero-tagline">Volle Kontrolle. Null Chaos. Jederzeit.</p>
-      <p class="hero-sub">Rechnungen, Lieferscheine, Wiegekarten — alles automatisch erfasst, dem richtigen Bauprojekt zugeordnet und revisionssicher archiviert. Direkt in Microsoft 365 – ohne Suchen, Scannen oder Hinterherlaufen.</p>
+      <p class="hero-sub">BelegPilot prüft jeden Preis gegen Angebot und Preisliste – und bucht jeden Beleg auf die richtige Projekt- und Kostenstellennummer. Rechnungen, Lieferscheine, Wiegekarten: automatisch erfasst, geprüft und revisionssicher archiviert, direkt in Microsoft 365.</p>
       <div class="hero-buttons">
         <a href="#onboarding" class="btn-primary">Kostenloses Pilotprojekt starten</a>
         <a href="#rechner" class="btn-outline">Ersparnis berechnen</a>
@@ -452,16 +562,16 @@ footer .nav-logo span{color:#E8A020!important;}
       <div class="stat-row">
         <div class="stat-box"><div class="stat-num">4,5 h</div><div class="stat-label">manueller Aufwand pro Tag</div></div>
         <div class="stat-box accent"><div class="stat-num">70%</div><div class="stat-label">Zeitersparnis mit KI</div></div>
-        <div class="stat-box accent"><div class="stat-num">0%</div><div class="stat-label">verpasste Skonto-Fristen</div></div>
+        <div class="stat-box accent"><div class="stat-num">~0%</div><div class="stat-label">verpasste Skonto-Fristen</div></div>
       </div>
       <div class="stat-row">
         <div class="stat-box"><div class="stat-num">~99%</div><div class="stat-label">Erkennungs&shy;genauigkeit</div></div>
-        <div class="stat-box"><div class="stat-num">100+</div><div class="stat-label">Belege pro Tag</div></div>
-        <div class="stat-box"><div class="stat-num">0</div><div class="stat-label">externe Server</div></div>
+        <div class="stat-box"><div class="stat-num">100+</div><div class="stat-label">Belege pro Tag verarbeitbar</div></div>
+        <div class="stat-box"><div class="stat-num">0</div><div class="stat-label">Daten außer Haus</div></div>
       </div>
       <div class="process-steps">
         <div class="process-step"><div class="step-dot">1</div>Rechnung &amp; Lieferschein automatisch erkannt — auch XRechnung &amp; ZUGFeRD</div>
-        <div class="process-step"><div class="step-dot">2</div>Menge &amp; Preis geprüft — gegen Lieferschein, Wiegekarte &amp; Angebot</div>
+        <div class="process-step"><div class="step-dot">2</div>Menge &amp; Preis geprüft, Projekt &amp; Kostenstelle zugeordnet</div>
         <div class="process-step"><div class="step-dot">3</div>Freigabe direkt in Teams — auch mobil</div>
         <div class="process-step"><div class="step-dot">4</div>Revisionssichere Ablage in SharePoint</div>
         <div class="process-step"><div class="step-dot">5</div>Übergabe an DATEV oder ERP</div>
@@ -481,15 +591,48 @@ footer .nav-logo span{color:#E8A020!important;}
     </div>
   </div>
 </div>
+<section class="usp" id="staerken" aria-label="Was BelegPilot anders macht">
+  <div class="usp-inner">
+    <div class="usp-label">Was BelegPilot anders macht</div>
+    <h2>Andere prüfen gegen eine Bestellung im System. <em>BelegPilot prüft gegen Ihr Angebot.</em></h2>
+    <div class="usp-grid">
+      <div class="usp-card">
+        <div class="usp-n">01</div>
+        <h3>Ihr Angebot als PDF reicht – keine Bestellung im System nötig</h3>
+        <p>Angebot oder Preisliste als PDF genügt: BelegPilot liest den vereinbarten Preis direkt aus dem Dokument und prüft jede Rechnungsposition, inklusive Rabatten und Zuschlägen.</p>
+        <div class="usp-vs"><b>Üblich:</b> Preisabgleich nur gegen eine im System erfasste Bestellung.</div>
+      </div>
+      <div class="usp-card">
+        <div class="usp-n">02</div>
+        <h3>Gebaut für Bau-Belege</h3>
+        <p>Lieferscheine, Wiegekarten, Fracht und Maut: BelegPilot gleicht Mengen gegen Lieferschein und Wiegekarte ab und erkennt Zuschläge, die nie vereinbart wurden.</p>
+        <div class="usp-vs"><b>Üblich:</b> Standard-Rechnungsprüfung ohne Wiegekarte.</div>
+      </div>
+      <div class="usp-card">
+        <div class="usp-n">03</div>
+        <h3>Preis, Menge und Projekt in einem Schritt</h3>
+        <p>Jeder Beleg landet automatisch auf der richtigen Projekt- und Kostenstellennummer – erkannt über Projekt- oder Bestellnummer, Baustellenadresse oder den verknüpften Lieferschein.</p>
+        <div class="usp-vs"><b>Üblich:</b> Kontierung und Zuordnung von Hand.</div>
+      </div>
+      <div class="usp-card">
+        <div class="usp-n">04</div>
+        <h3>In Ihrem Microsoft 365 – kein neues Tool</h3>
+        <p>Läuft in Ihrem eigenen Microsoft 365. Das Prüfergebnis steht in einer SharePoint-Liste, der Bauleiter gibt in Teams frei.</p>
+        <div class="usp-vs"><b>Üblich:</b> Daten in der Cloud des Anbieters, eigene App oder eigenes Portal.</div>
+      </div>
+    </div>
+    <a class="usp-more" href="#herz">So funktionieren Preisprüfung &amp; Zuordnung im Detail →</a>
+  </div>
+</section>
 <section class="problem" id="problem">
   <div class="section-inner">
     <div class="problem-grid">
       <div>
         <div class="section-label">Das Problem</div>
         <h2 class="section-title">Manuelle Rechnungsverarbeitung kostet Bauunternehmen bares Geld</h2>
-        <p class="section-sub">Auf Großbaustellen laufen täglich Rechnungen, Lieferscheine und Wiegekarten ein. Alles manuell zu verarbeiten ist fehleranfällig, langsam — und teuer.</p>
+        <p class="section-sub">Auf jeder Baustelle laufen täglich Rechnungen, Lieferscheine und Wiegekarten ein. Alles manuell zu verarbeiten ist fehleranfällig, langsam — und teuer.</p>
         <ul class="pain-list">
-          <li class="pain-item"><div class="pain-num">1</div><div class="pain-text"><strong>Belege aus allen Kanälen</strong>Rechnungen, Lieferscheine, Wiegekarten — jede Baustelle ein anderer Prozess.</div></li>
+          <li class="pain-item"><div class="pain-num">1</div><div class="pain-text"><strong>Belege kommen über viele Wege</strong>Rechnungen, Lieferscheine, Wiegekarten — jede Baustelle ein anderer Prozess.</div></li>
           <li class="pain-item"><div class="pain-num">2</div><div class="pain-text"><strong>Freigaben verzögern sich</strong>Bauleiter sind vor Ort — keine Zeit für Papierprüfung im Büro.</div></li>
           <li class="pain-item"><div class="pain-num">3</div><div class="pain-text"><strong>Skonto-Fristen werden verpasst</strong>Bis die Rechnung genehmigt ist, ist die 2%-Frist längst abgelaufen.</div></li>
           <li class="pain-item"><div class="pain-num">4</div><div class="pain-text"><strong>Falsche Mengen und Preise rutschen durch</strong>Mehrmengen gegenüber dem Lieferschein oder Preise über dem Angebot fallen im Tagesgeschäft kaum auf.</div></li>
@@ -515,45 +658,114 @@ footer .nav-logo span{color:#E8A020!important;}
     </div>
   </div>
 </section>
-<section class="belege section-light">
+<section class="herz" id="herz">
   <div class="section-inner">
-    <div class="section-label">Speziell für den Bau</div>
-    <h2 class="section-title">Alle Bau-Belege — ein System</h2>
-    <p class="section-sub">BelegPilot erkennt und verarbeitet automatisch alle Belegtypen, die auf Baustellen anfallen — und prüft sie gegeneinander.</p>
-    <div class="beleg-grid">
-      <div class="beleg-card"><div class="beleg-num">01</div><h4>Eingangsrechnungen</h4><p>Von Subunternehmern, Lieferanten und Nachunternehmern — als PDF, Scan, XRechnung oder ZUGFeRD, inklusive VOB-Schlussrechnungen mit automatischem Mengenabgleich.</p><span class="beleg-tag">E-Rechnung-ready</span></div>
-      <div class="beleg-card"><div class="beleg-num">02</div><h4>Lieferscheine</h4><p>Automatische Erfassung und Zuordnung zum Bauvorhaben. Abgleich mit Bestellungen — lückenlose Dokumentation jeder Lieferung.</p><span class="beleg-tag">Automatisch erfasst</span></div>
-      <div class="beleg-card"><div class="beleg-num">03</div><h4>Wiegekarten</h4><p>Wiegekarten für Schüttgut, Aushub und Materiallieferungen werden digitalisiert und direkt der richtigen Kostenstelle zugeordnet.</p><span class="beleg-tag">Bau-spezifisch</span></div>
-      <div class="beleg-card"><div class="beleg-num">04</div><h4>Angebote &amp; Preislisten</h4><p>Jeder Rechnungspreis wird automatisch gegen das Angebot und den vereinbarten Listenpreis geprüft. Abweichungen stoppen die Freigabe, bevor zu viel bezahlt wird.</p><span class="beleg-tag">Preisprüfung</span></div>
+    <div class="section-label">Das Herz von BelegPilot</div>
+    <h2 class="section-title">Richtiger Preis. Richtiges Projekt. Richtige Kostenstelle.</h2>
+    <p class="section-sub">Zwei Dinge machen BelegPilot aus: Jeder Preis wird gegen das geprüft, was Sie vereinbart haben – und jeder Beleg landet automatisch auf der richtigen Projekt- und Kostenstellennummer.</p>
+    <div class="herz-pillars">
+      <a class="herz-pillar" href="#preispruefung"><span class="herz-n">1</span><strong>Preisprüfung</strong><span>Jede Position gegen Angebot und Preisliste – inklusive Rabatten und Zuschlägen.</span></a>
+      <a class="herz-pillar" href="#zuordnung"><span class="herz-n">2</span><strong>Projekt- und Kostenstellenzuordnung</strong><span>Über Projekt- oder Bestellnummer, Baustellenadresse und den verknüpften Lieferschein.</span></a>
+    </div>
+    <div class="pp-wrap pp-first" id="preispruefung">
+      <div class="pp-kicker"><span>1</span>Preisprüfung</div>
+      <h3 class="pp-title">Jeder Preis wird geprüft — gegen Ihr Angebot und Ihre Preisliste</h3>
+      <p class="pp-lead">BelegPilot vergleicht jede Rechnungsposition mit dem, was Sie mit dem Lieferanten vereinbart haben, und zeigt das Ergebnis in einer SharePoint-Liste. Abweichungen werden markiert, bevor bezahlt wird.</p>
+      <div class="pp-grid">
+        <div class="pp-card">
+          <div class="pp-num">1</div>
+          <h4>Woher die vereinbarten Preise kommen</h4>
+          <ul>
+            <li>Angebote als PDF in SharePoint — BelegPilot liest die Preise aus</li>
+            <li>Preislisten als Excel oder SharePoint-Liste</li>
+            <li>Preise direkt aus Ihrem ERP, z. B. NEVARIS oder BRZ</li>
+          </ul>
+        </div>
+        <div class="pp-card">
+          <div class="pp-num">2</div>
+          <h4>Was geprüft wird</h4>
+          <ul>
+            <li>Einzelpreis jeder Rechnungsposition</li>
+            <li>Vereinbarte Rabatte — wurden sie abgezogen?</li>
+            <li>Zuschläge wie Fracht, Maut oder Energie — waren sie vereinbart?</li>
+          </ul>
+        </div>
+        <div class="pp-card">
+          <div class="pp-num">3</div>
+          <h4>Was bei einer Abweichung passiert</h4>
+          <ul>
+            <li>Die Freigabe wird gestoppt</li>
+            <li>Das Ergebnis jeder Position steht in einer SharePoint-Liste – übersichtlich für Buchhaltung und Bauleitung</li>
+            <li>Der Bauleiter sieht die Abweichungen in Teams und entscheidet</li>
+            <li>Rückfrage oder Ablehnung wird im Prüfprotokoll dokumentiert</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sp-mock" aria-label="Beispiel: Preisprüfung als SharePoint-Liste">
+        <div class="sp-top"><span class="sp-site">BH</span><span class="sp-sitename">Buchhaltung</span><span class="sp-bsp">Beispiel</span></div>
+        <div class="sp-cmd"><span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#0F6CBD" stroke-width="1.5"><path d="M8 3v10M3 8h10"></path></svg>Neu</span><span class="sp-hide"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#0F6CBD" stroke-width="1.5"><rect x="2.5" y="2.5" width="11" height="11"></rect><path d="M2.5 6.5h11M6.5 2.5v11"></path></svg>In Rasteransicht bearbeiten</span><span class="sp-hide"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#0F6CBD" stroke-width="1.5"><path d="M8 2.5v8M5 7.5l3 3 3-3M3 13.5h10"></path></svg>Exportieren</span><span class="sp-filter">Nur Abweichungen ⌄</span></div>
+        <div class="sp-title">Preisprüfung – RE-0412 · Kieswerk B · BV 24-117</div>
+        <div class="sp-head"><div class="sp-c sp-pos">Pos.</div><div class="sp-c sp-art">Artikel</div><div class="sp-c sp-num">Angebot</div><div class="sp-c sp-num">Rechnung</div><div class="sp-c sp-num">Abweichung</div><div class="sp-c sp-st">Status</div></div>
+<div class="sp-row"><div class="sp-c sp-pos">1</div><div class="sp-c sp-art">Schotter 0/32 · 14,0 t</div><div class="sp-c sp-num" data-label="Angebot">18,50 €/t</div><div class="sp-c sp-num" data-label="Rechnung">21,00 €/t</div><div class="sp-c sp-num sp-diff" data-label="Abweichung">+2,50 €/t</div><div class="sp-c sp-st"><span class="sp-pill" style="background:#FDE7E9;color:#A4262C">Preis über Angebot</span></div></div>
+<div class="sp-row"><div class="sp-c sp-pos">2</div><div class="sp-c sp-art">Fracht pauschal</div><div class="sp-c sp-num" data-label="Angebot">85,00 €</div><div class="sp-c sp-num" data-label="Rechnung">85,00 €</div><div class="sp-c sp-num sp-diff" data-label="Abweichung">–</div><div class="sp-c sp-st"><span class="sp-pill" style="background:#DFF6DD;color:#107C10">OK</span></div></div>
+<div class="sp-row"><div class="sp-c sp-pos">3</div><div class="sp-c sp-art">Mautzuschlag</div><div class="sp-c sp-num" data-label="Angebot">nicht vereinbart</div><div class="sp-c sp-num" data-label="Rechnung">12,40 €</div><div class="sp-c sp-num sp-diff" data-label="Abweichung">+12,40 €</div><div class="sp-c sp-st"><span class="sp-pill" style="background:#FDE7E9;color:#A4262C">Zuschlag nicht vereinbart</span></div></div>
+<div class="sp-row"><div class="sp-c sp-pos">4</div><div class="sp-c sp-art">Rabatt 3 %</div><div class="sp-c sp-num" data-label="Angebot">vereinbart</div><div class="sp-c sp-num" data-label="Rechnung">nicht abgezogen</div><div class="sp-c sp-num sp-diff" data-label="Abweichung">–3 % fehlen</div><div class="sp-c sp-st"><span class="sp-pill" style="background:#FDE7E9;color:#A4262C">Rabatt fehlt</span></div></div>
+        <div class="sp-sum"><span>Prüfergebnis: 3 von 4 Positionen weichen ab</span><span class="sp-pill" style="background:#FDE7E9;color:#A4262C">Freigabe gestoppt</span></div>
+      </div>
+      <p class="pp-foot">→ Der Bauleiter sieht die drei Abweichungen in Teams und entscheidet: Rückfrage an den Lieferanten oder Ablehnung.</p>
+    </div>
+    <div class="pp-wrap" id="zuordnung">
+      <div class="pp-kicker"><span>2</span>Projekt- und Kostenstellenzuordnung</div>
+      <h3 class="pp-title">Jeder Beleg landet auf der richtigen Projekt- und Kostenstellennummer</h3>
+      <p class="pp-lead">Ohne Abtippen, ohne Nachfragen im Büro: BelegPilot erkennt, zu welchem Bauvorhaben ein Beleg gehört – und Ihre Projektkosten stimmen in Echtzeit.</p>
+      <div class="pp-grid">
+        <div class="pp-card">
+          <div class="pp-num">1</div>
+          <h4>Woran BelegPilot das Projekt erkennt</h4>
+          <ul>
+            <li>Projekt-, Kommissions- oder Bestellnummer auf dem Beleg</li>
+            <li>Baustellen- bzw. Lieferadresse auf Lieferschein oder Rechnung</li>
+            <li>Der verknüpfte Lieferschein – die Rechnung übernimmt dessen Projekt und Kostenstelle</li>
+          </ul>
+        </div>
+        <div class="pp-card">
+          <div class="pp-num">2</div>
+          <h4>Was zugeordnet wird</h4>
+          <ul>
+            <li>Projektnummer bzw. Bauvorhaben</li>
+            <li>Kostenstellennummer</li>
+            <li>Für Rechnungen, Lieferscheine und Wiegekarten gleichermaßen</li>
+          </ul>
+        </div>
+        <div class="pp-card">
+          <div class="pp-num">3</div>
+          <h4>Was Sie davon haben</h4>
+          <ul>
+            <li>Projektkosten in Echtzeit – nicht erst bei der Nachkalkulation</li>
+            <li>Belege GoBD-konform nach Projekt und Kostenstelle abgelegt</li>
+            <li>Korrekt kontiert an DATEV oder Ihr ERP übergeben</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pp-table-wrap">
+        <div class="pp-table-head"><span>Beispiel</span>Automatische Zuordnung</div>
+        <div class="pp-scroll">
+        <table class="pp-table">
+          <thead><tr><th scope="col">Beleg</th><th scope="col">Erkannt über</th><th scope="col">Projekt</th><th scope="col">Kostenstelle</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Beleg">Lieferschein LS-1187 · Kieswerk B</td><td data-label="Erkannt über">Baustellenadresse</td><td data-label="Projekt">BV 24-117 Wohnanlage Nord</td><td data-label="Kostenstelle">4100 Material</td></tr>
+            <tr><td data-label="Beleg">Rechnung RE-0412 · Kieswerk B</td><td data-label="Erkannt über">Verknüpfter Lieferschein LS-1187</td><td data-label="Projekt">BV 24-117 Wohnanlage Nord</td><td data-label="Kostenstelle">4100 Material</td></tr>
+            <tr><td data-label="Beleg">Rechnung RE-0420 · Betonwerk C</td><td data-label="Erkannt über">Bestellnummer B-25-031-07</td><td data-label="Projekt">BV 25-031 Gewerbehof Süd</td><td data-label="Kostenstelle">4200 Beton</td></tr>
+            <tr><td data-label="Beleg">Wiegekarte WK-2231 · Erdbau E</td><td data-label="Erkannt über">Baustellenadresse</td><td data-label="Projekt">BV 25-031 Gewerbehof Süd</td><td data-label="Kostenstelle">4300 Erdarbeiten</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="pp-foot pp-foot-ok">→ Alle vier Belege sind dem richtigen Bauvorhaben zugeordnet – die Projektkosten von BV 24-117 und BV 25-031 sind sofort aktuell.</p>
+      </div>
     </div>
   </div>
 </section>
-<section class="how" id="how">
-  <div class="section-inner">
-    <div class="section-label">So funktioniert es</div>
-    <h2 class="section-title">Automatische Belegverarbeitung in vier Schritten — vollständig in Microsoft 365</h2>
-    <p class="section-sub">Direkt in Ihrer bestehenden Microsoft 365-Umgebung. Kein neues Tool, keine Schulung, keine IT-Projekte.</p>
-    <div class="steps-grid">
-      <div class="step-card"><div class="step-num">01</div><h4>Erkennung &amp; Prüfung</h4><p>Die KI liest Lieferant, Betrag, Kostenstelle und Belegtyp aus und prüft Mengen gegen Lieferschein und Wiegekarte, Preise gegen Angebot und Listenpreis.</p></div>
-      <div class="step-card"><div class="step-num">02</div><h4>Freigabe in Teams</h4><p>Der Bauleiter erhält eine Teams-Benachrichtigung und genehmigt mit einem Klick — auch mobil vom Smartphone.</p></div>
-      <div class="step-card"><div class="step-num">03</div><h4>Archivierung in SharePoint</h4><p>Belege werden automatisch nach Projekt und Kostenstelle abgelegt — GoBD-konform und durchsuchbar.</p></div>
-      <div class="step-card"><div class="step-num">04</div><h4>Übergabe an DATEV</h4><p>Strukturierte Übergabe an DATEV, Lexoffice oder Ihr ERP — kein doppeltes Erfassen, kein Medienbruch.</p></div>
-    </div>
-    <div class="bp-example-wrap">
-      <div>
-        <div class="section-label" style="margin-bottom:.5rem;">Praxisbeispiel</div>
-        <h3 class="bp-example-title">So erkennt BelegPilot Abweichungen — bevor bezahlt wird</h3>
-        <p class="bp-example-text">Eine Rechnung über Schotter kommt an. BelegPilot vergleicht sie automatisch mit dem Lieferschein und dem Angebot — und stoppt die Freigabe, weil Menge und Preis nicht stimmen. Der Bauleiter sieht die Abweichung direkt in Teams.</p>
-      </div>
-      <div class="bp-example" aria-label="Beispiel einer erkannten Abweichung">
-        <div class="bp-example-head"><span>Beispiel</span>Schotter 0/32: 2 Abweichungen</div>
-        <div class="bp-example-row"><span>Menge</span><strong>Lieferschein 12,0 t · Rechnung 14,0 t</strong></div>
-        <div class="bp-example-row"><span>Preis</span><strong>Angebot 18,50 €/t · Rechnung 21,00 €/t</strong></div>
-        <div class="bp-example-row bp-example-alert"><span>Ergebnis</span><strong>+2,0 t und +2,50 €/t → Freigabe gestoppt</strong></div>
-      </div>
-    </div>
-  </div>
-</section>
+
 <style>
 @media(max-width:600px){
   .wf-svg-wrap{display:none!important;}
@@ -561,7 +773,7 @@ footer .nav-logo span{color:#E8A020!important;}
 }
 .wf-mobile{display:none;flex-direction:column;gap:0;}
 .wf-m-src-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-bottom:0;}
-.wf-m-src{background:#243D55;border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:.7rem .5rem;text-align:center;font-size:.8rem;font-weight:600;color:rgba(255,255,255,0.85);}
+.wf-m-src{background:#47627F;border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:.7rem .5rem;text-align:center;font-size:.8rem;font-weight:600;color:rgba(255,255,255,0.85);}
 .wf-m-arrow{display:flex;flex-direction:column;align-items:center;padding:.25rem 0;}
 .wf-m-arrow-line{width:2px;height:22px;background:rgba(255,255,255,0.2);}
 .wf-m-arrow-head{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid rgba(255,255,255,0.2);}
@@ -569,24 +781,24 @@ footer .nav-logo span{color:#E8A020!important;}
 .wf-m-badge{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .55rem;border-radius:3px;margin-bottom:.45rem;}
 .wf-m-card h4{font-size:.95rem;font-weight:700;margin:0 0 .3rem;}
 .wf-m-card p{font-size:.82rem;line-height:1.55;margin:0;color:rgba(255,255,255,0.6);}
-.wf-m-card.blue{background:#0D2A45;border:1px solid #2E6CAE;}
+.wf-m-card.blue{background:#2C4B6C;border:1px solid #2E6CAE;}
 .wf-m-card.blue .wf-m-badge{background:rgba(78,143,214,0.2);color:#8EC4F5;}
 .wf-m-card.blue h4{color:#8EC4F5;}
-.wf-m-card.gold{background:#3A2800;border:1px solid #A6650F;}
+.wf-m-card.gold{background:#5E4719;border:1px solid #A6650F;}
 .wf-m-card.gold .wf-m-badge{background:rgba(232,160,32,0.15);color:#FAC775;}
 .wf-m-card.gold h4{color:#FAC775;}
-.wf-m-card.red{background:#3A1414;border:1px solid #A33A38;}
+.wf-m-card.red{background:#5E2E2E;border:1px solid #A33A38;}
 .wf-m-card.red .wf-m-badge{background:rgba(192,65,63,0.2);color:#F09595;}
 .wf-m-card.red h4{color:#F09595;}
-.wf-m-card.green{background:#04342C;border:1px solid #11805F;}
+.wf-m-card.green{background:#1B5646;border:1px solid #11805F;}
 .wf-m-card.green .wf-m-badge{background:rgba(47,158,111,0.15);color:#9FE1CB;}
 .wf-m-card.green h4{color:#9FE1CB;}
-.wf-m-card.darkgreen{background:#173404;border:1px solid #4A8615;}
+.wf-m-card.darkgreen{background:#33561A;border:1px solid #4A8615;}
 .wf-m-card.darkgreen .wf-m-badge{background:rgba(74,134,21,0.2);color:#C0DD97;}
 .wf-m-card.darkgreen h4{color:#C0DD97;}
-.wf-m-out-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;}
-.wf-m-out{background:#243D55;border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:.65rem .5rem;text-align:center;font-size:.75rem;font-weight:600;color:rgba(255,255,255,0.8);}
-.wf-m-decision{background:#1A2E42;border:1.5px solid #BA7517;border-radius:10px;padding:.9rem 1.1rem;}
+.wf-m-out-row{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem;}
+.wf-m-out{background:#47627F;border:1px solid rgba(255,255,255,0.18);border-radius:8px;padding:.65rem .5rem;text-align:center;font-size:.75rem;font-weight:600;color:rgba(255,255,255,0.8);}
+.wf-m-decision{background:#3A526D;border:1.5px solid #BA7517;border-radius:10px;padding:.9rem 1.1rem;}
 .wf-m-decision-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#FAC775;margin-bottom:.5rem;}
 .wf-m-branches{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem;}
 .wf-m-branch-yes{background:rgba(47,158,111,0.12);border:1px solid rgba(17,128,95,0.4);border-radius:7px;padding:.6rem .75rem;}
@@ -597,15 +809,14 @@ footer .nav-logo span{color:#E8A020!important;}
 .wf-m-branch-yes p{color:rgba(111,207,151,0.8);}
 .wf-m-branch-no p{color:rgba(242,139,130,0.8);}
 </style>
-
-<section style="background:#1A2E42;font-family:'DM Sans',sans-serif;padding:80px 32px;color:rgba(255,255,255,0.9);">
-  <div style="max-width:1120px;margin:0 auto;">
-
-    <div style="font-size:0.75rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#E8A020;margin-bottom:0.75rem;">Prozessablauf</div>
-    <h2 style="font-family:'Fraunces',Georgia,serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;color:#fff;line-height:1.2;letter-spacing:-0.02em;margin-bottom:1rem;">Von der Rechnung zur Zahlung — vollautomatisch</h2>
-    <p style="font-size:1rem;color:rgba(255,255,255,0.55);max-width:580px;line-height:1.75;margin-bottom:2.5rem;">Fünf Schritte, weitestgehend automatisiert. Vom Belegeingang über KI‑Erkennung und Freigabe bis zur revisionssicheren Ablage und Übergabe ans ERP — nahtlos integriert in Ihre bestehenden Systeme.</p>
-
-    <!-- Mobile vertikale Karten -->
+<style>.wf-wrap{margin-top:2rem;background:#3A526D;border-radius:14px;padding:2rem;color:rgba(255,255,255,0.9);}@media(max-width:600px){.wf-wrap{padding:1rem;}}.wf-wrap svg text{font-family:'DM Sans',sans-serif;}</style>
+<section class="how" id="how">
+  <div class="section-inner">
+    <div class="section-label">So funktioniert es</div>
+    <h2 class="section-title">Von der Rechnung zur Zahlung — automatisch geprüft, mit einem Klick freigegeben</h2>
+    <p class="section-sub">Weitestgehend automatisiert: vom Belegeingang über KI‑Erkennung, Zuordnung, Mengen- und Preisprüfung und Freigabe bis zur revisionssicheren Ablage und Übergabe ans ERP — nahtlos integriert in Ihre bestehenden Systeme.</p>
+    <div class="wf-wrap">
+<!-- Mobile vertikale Karten -->
     <div class="wf-mobile">
       <!-- Eingang -->
       <div class="wf-m-src-row">
@@ -618,14 +829,28 @@ footer .nav-logo span{color:#E8A020!important;}
       <div class="wf-m-card gold">
         <div class="wf-m-badge">KI · Automatisch</div>
         <h4>Datenerfassung &amp; OCR</h4>
-        <p>Azure AI · OCR · Feldextraktion — Lieferant, Betrag, Kostenstelle automatisch ausgelesen.</p>
+        <p>Liest alle Daten vom Beleg — Lieferant, Betrag, Positionen, Projekt — und erkennt Duplikate.</p>
       </div>
       <div class="wf-m-arrow"><div class="wf-m-arrow-line"></div><div class="wf-m-arrow-head"></div></div>
-      <!-- KI Validierung -->
+      <!-- KI Zuordnung -->
       <div class="wf-m-card gold">
-        <div class="wf-m-badge">KI · Validierung</div>
-        <h4>Rechnungsvalidierung</h4>
-        <p>Duplikatprüfung · 3-Wege-Abgleich mit Bestellung und Lieferschein.</p>
+        <div class="wf-m-badge">KI · Zuordnung</div>
+        <h4>Projekt- &amp; Kostenstellennummer</h4>
+        <p>Jeder Beleg – Rechnung, Lieferschein, Wiegekarte – wird dem richtigen Projekt und der richtigen Kostenstelle zugeordnet: über Projekt- oder Bestellnummer, Baustellenadresse oder den verknüpften Lieferschein.</p>
+      </div>
+      <div class="wf-m-arrow"><div class="wf-m-arrow-line"></div><div class="wf-m-arrow-head"></div></div>
+      <!-- KI Mengenprüfung -->
+      <div class="wf-m-card gold">
+        <div class="wf-m-badge">KI · Mengenprüfung</div>
+        <h4>Menge gegen Lieferschein</h4>
+        <p>Jede berechnete Menge wird mit Lieferschein und Wiegekarte abgeglichen.</p>
+      </div>
+      <div class="wf-m-arrow"><div class="wf-m-arrow-line"></div><div class="wf-m-arrow-head"></div></div>
+      <!-- KI Preisprüfung -->
+      <div class="wf-m-card gold">
+        <div class="wf-m-badge">KI · Preisprüfung</div>
+        <h4>Preis gegen Angebot</h4>
+        <p>Jeder Einzelpreis wird mit Angebot und Preisliste abgeglichen – inklusive Rabatten und Zuschlägen.</p>
       </div>
       <div class="wf-m-arrow"><div class="wf-m-arrow-line"></div><div class="wf-m-arrow-head"></div></div>
       <!-- Decision Daten korrekt -->
@@ -665,11 +890,12 @@ footer .nav-logo span{color:#E8A020!important;}
         <div class="wf-m-out">DATEV / Lexoffice</div>
         <div class="wf-m-out">NEVARIS / BRZ</div>
         <div class="wf-m-out">SAP / Dynamics</div>
+        <div class="wf-m-out" style="background:rgba(77,143,214,0.18);border-color:#4D8FD6;color:#B5D4F4;">API-Export<br><span style="font-weight:400;font-size:.68rem;">per REST API</span></div>
       </div>
     </div>
 
     <!-- Desktop SVG -->
-    <div class="wf-svg-wrap" style="background:#162535;border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:28px 24px;overflow-x:auto;-webkit-overflow-scrolling:touch;">
+    <div class="wf-svg-wrap" style="background:#30465F;border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:28px 24px;overflow-x:auto;-webkit-overflow-scrolling:touch;">
       <svg width="100%" viewBox="0 0 900 1090" role="img" style="min-width:520px;font-family:'DM Sans',sans-serif;">
         <title>BelegPilot Prozess-Flussdiagramm</title>
         <desc>Flussdiagramm von Belegeingang über KI-Erkennung und Validierung, Freigabe-Entscheidung bis zur Archivierung und ERP-Übergabe</desc>
@@ -692,11 +918,11 @@ footer .nav-logo span{color:#E8A020!important;}
         <text x="22" y="949" text-anchor="middle" transform="rotate(-90,22,949)" style="font-size:11px;font-weight:700;letter-spacing:0.12em;fill:rgba(255,255,255,0.6);">AUSGABE</text>
 
         <!-- EINGANG: three input boxes -->
-        <rect x="80" y="56" width="210" height="50" rx="8" fill="#243D55" stroke="rgba(255,255,255,0.18)" stroke-width="1"></rect>
+        <rect x="80" y="56" width="210" height="50" rx="8" fill="#47627F" stroke="rgba(255,255,255,0.18)" stroke-width="1"></rect>
         <text x="185" y="81" text-anchor="middle" dominant-baseline="central" style="font-size:14px;font-weight:600;fill:rgba(255,255,255,0.85);">E-Mail</text>
-        <rect x="345" y="56" width="210" height="50" rx="8" fill="#243D55" stroke="rgba(255,255,255,0.18)" stroke-width="1"></rect>
+        <rect x="345" y="56" width="210" height="50" rx="8" fill="#47627F" stroke="rgba(255,255,255,0.18)" stroke-width="1"></rect>
         <text x="450" y="81" text-anchor="middle" dominant-baseline="central" style="font-size:14px;font-weight:600;fill:rgba(255,255,255,0.85);">Scan / Upload</text>
-        <rect x="610" y="56" width="210" height="50" rx="8" fill="#243D55" stroke="rgba(255,255,255,0.18)" stroke-width="1"></rect>
+        <rect x="610" y="56" width="210" height="50" rx="8" fill="#47627F" stroke="rgba(255,255,255,0.18)" stroke-width="1"></rect>
         <text x="715" y="81" text-anchor="middle" dominant-baseline="central" style="font-size:14px;font-weight:600;fill:rgba(255,255,255,0.85);">API-Import</text>
 
         <!-- funnel arrows -->
@@ -705,49 +931,59 @@ footer .nav-logo span{color:#E8A020!important;}
         <path d="M715,106 C715,150 530,150 495,196" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.4" marker-end="url(#aGray)"></path>
 
         <!-- KI: Datenerfassung -->
-        <rect x="290" y="200" width="320" height="66" rx="10" fill="#3A2800" stroke="#A6650F" stroke-width="1"></rect>
+        <rect x="290" y="200" width="320" height="66" rx="10" fill="#5E4719" stroke="#A6650F" stroke-width="1"></rect>
         <text x="450" y="223" text-anchor="middle" dominant-baseline="central" style="font-size:14px;font-weight:700;fill:#FAC775;">KI · Datenerfassung</text>
-        <text x="450" y="245" text-anchor="middle" dominant-baseline="central" style="font-size:11.5px;fill:#EF9F27;">Azure AI · OCR · Feldextraktion</text>
+        <text x="450" y="245" text-anchor="middle" dominant-baseline="central" style="font-size:11.5px;fill:#EF9F27;">liest alle Daten vom Beleg · erkennt Duplikate</text>
+        <path d="M450,266 C450,292 210,290 210,316" fill="none" stroke="#BA7517" stroke-width="1.4" marker-end="url(#aGold)"></path>
         <line x1="450" y1="266" x2="450" y2="316" stroke="#BA7517" stroke-width="1.4" marker-end="url(#aGold)"></line>
+        <path d="M450,266 C450,292 690,290 690,316" fill="none" stroke="#BA7517" stroke-width="1.4" marker-end="url(#aGold)"></path>
 
-        <!-- KI: Validierung -->
-        <rect x="290" y="320" width="320" height="66" rx="10" fill="#3A2800" stroke="#A6650F" stroke-width="1"></rect>
-        <text x="450" y="343" text-anchor="middle" dominant-baseline="central" style="font-size:14px;font-weight:700;fill:#FAC775;">KI · Rechnungsvalidierung</text>
-        <text x="450" y="365" text-anchor="middle" dominant-baseline="central" style="font-size:11.5px;fill:#EF9F27;">Duplikatprüfung · 3-Wege-Abgleich</text>
+        <!-- KI: Zuordnung + Mengenprüfung + Preisprüfung -->
+        <rect x="95" y="320" width="230" height="66" rx="10" fill="#5E4719" stroke="#A6650F" stroke-width="1"></rect>
+        <text x="210" y="343" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;font-weight:700;fill:#FAC775;">KI · Zuordnung</text>
+        <text x="210" y="365" text-anchor="middle" dominant-baseline="central" style="font-size:11px;fill:#EF9F27;">Projekt- &amp; Kostenstellennummer</text>
+        <rect x="335" y="320" width="230" height="66" rx="10" fill="#5E4719" stroke="#A6650F" stroke-width="1"></rect>
+        <text x="450" y="343" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;font-weight:700;fill:#FAC775;">KI · Mengenprüfung</text>
+        <text x="450" y="365" text-anchor="middle" dominant-baseline="central" style="font-size:11px;fill:#EF9F27;">gegen Lieferschein &amp; Wiegekarte</text>
+        <rect x="575" y="320" width="230" height="66" rx="10" fill="#5E4719" stroke="#A6650F" stroke-width="1"></rect>
+        <text x="690" y="343" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;font-weight:700;fill:#FAC775;">KI · Preisprüfung</text>
+        <text x="690" y="365" text-anchor="middle" dominant-baseline="central" style="font-size:11px;fill:#EF9F27;">gegen Angebot &amp; Preisliste</text>
+        <path d="M210,386 C210,414 428,408 442,436" fill="none" stroke="#BA7517" stroke-width="1.4" marker-end="url(#aGold)"></path>
         <line x1="450" y1="386" x2="450" y2="430" stroke="#BA7517" stroke-width="1.4" marker-end="url(#aGold)"></line>
+        <path d="M690,386 C690,414 472,408 458,436" fill="none" stroke="#BA7517" stroke-width="1.4" marker-end="url(#aGold)"></path>
 
         <!-- Decision: Daten korrekt? -->
-        <polygon points="450,432 542,492 450,552 358,492" fill="#1A2E42" stroke="#BA7517" stroke-width="1.2"></polygon>
+        <polygon points="450,432 542,492 450,552 358,492" fill="#3A526D" stroke="#BA7517" stroke-width="1.2"></polygon>
         <text x="450" y="485" text-anchor="middle" dominant-baseline="central" style="font-size:12.5px;font-weight:600;fill:#FAC775;">Daten</text>
         <text x="450" y="501" text-anchor="middle" dominant-baseline="central" style="font-size:12.5px;font-weight:600;fill:#FAC775;">korrekt?</text>
 
         <!-- Nein: Rückfrage loop -->
         <line x1="358" y1="492" x2="248" y2="492" stroke="#C0413F" stroke-width="1.4" marker-end="url(#aRed)"></line>
         <text x="305" y="482" text-anchor="middle" style="font-size:12px;font-weight:600;fill:#F28B82;">Nein</text>
-        <rect x="78" y="464" width="160" height="56" rx="8" fill="#3A1414" stroke="#A33A38" stroke-width="1"></rect>
+        <rect x="78" y="464" width="160" height="56" rx="8" fill="#5E2E2E" stroke="#A33A38" stroke-width="1"></rect>
         <text x="158" y="485" text-anchor="middle" dominant-baseline="central" style="font-size:13px;font-weight:600;fill:#F09595;">Rückfrage</text>
         <text x="158" y="503" text-anchor="middle" dominant-baseline="central" style="font-size:11.5px;fill:#F09595;">&amp; Korrektur</text>
-        <path d="M158,464 L158,353 L290,353" fill="none" stroke="#C0413F" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#aRed)"></path>
+        <path d="M158,464 L158,390" fill="none" stroke="#C0413F" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#aRed)"></path>
 
         <!-- Ja: down -->
         <line x1="450" y1="552" x2="450" y2="606" stroke="#2F9E6F" stroke-width="1.4" marker-end="url(#aGreen)"></line>
         <text x="466" y="582" style="font-size:12px;font-weight:600;fill:#6FCF97;">Ja</text>
 
         <!-- FREIGABE: Workflow -->
-        <rect x="290" y="610" width="320" height="66" rx="10" fill="#04342C" stroke="#11805F" stroke-width="1"></rect>
+        <rect x="290" y="610" width="320" height="66" rx="10" fill="#1B5646" stroke="#11805F" stroke-width="1"></rect>
         <text x="450" y="633" text-anchor="middle" dominant-baseline="central" style="font-size:14px;font-weight:700;fill:#9FE1CB;">Freigabe-Workflow</text>
         <text x="450" y="655" text-anchor="middle" dominant-baseline="central" style="font-size:11.5px;fill:#5DCAA5;">Teams · Outlook · PowerApp — ein Klick, auch mobil</text>
         <line x1="450" y1="676" x2="450" y2="700" stroke="#2F9E6F" stroke-width="1.4" marker-end="url(#aGreen)"></line>
 
         <!-- Decision: Freigabe erteilt? -->
-        <polygon points="450,702 542,752 450,802 358,752" fill="#1A2E42" stroke="#11805F" stroke-width="1.2"></polygon>
+        <polygon points="450,702 542,752 450,802 358,752" fill="#3A526D" stroke="#11805F" stroke-width="1.2"></polygon>
         <text x="450" y="745" text-anchor="middle" dominant-baseline="central" style="font-size:12.5px;font-weight:600;fill:#9FE1CB;">Freigabe</text>
         <text x="450" y="761" text-anchor="middle" dominant-baseline="central" style="font-size:12.5px;font-weight:600;fill:#9FE1CB;">erteilt?</text>
 
         <!-- Nein: Abgelehnt -->
         <line x1="542" y1="752" x2="660" y2="752" stroke="#C0413F" stroke-width="1.4" marker-end="url(#aRed)"></line>
         <text x="601" y="742" text-anchor="middle" style="font-size:12px;font-weight:600;fill:#F28B82;">Nein</text>
-        <rect x="662" y="724" width="160" height="56" rx="8" fill="#3A1414" stroke="#A33A38" stroke-width="1"></rect>
+        <rect x="662" y="724" width="160" height="56" rx="8" fill="#5E2E2E" stroke="#A33A38" stroke-width="1"></rect>
         <text x="742" y="745" text-anchor="middle" dominant-baseline="central" style="font-size:13px;font-weight:600;fill:#F09595;">Abgelehnt</text>
         <text x="742" y="763" text-anchor="middle" dominant-baseline="central" style="font-size:11.5px;fill:#F09595;">dokumentiert &amp; abgelegt</text>
         <path d="M742,780 L742,891 L610,891" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#aGray)"></path>
@@ -757,98 +993,51 @@ footer .nav-logo span{color:#E8A020!important;}
         <text x="466" y="832" style="font-size:12px;font-weight:600;fill:#6FCF97;">Ja</text>
 
         <!-- AUSGABE: Archivierung -->
-        <rect x="290" y="860" width="320" height="66" rx="10" fill="#04342C" stroke="#11805F" stroke-width="1"></rect>
+        <rect x="290" y="860" width="320" height="66" rx="10" fill="#1B5646" stroke="#11805F" stroke-width="1"></rect>
         <text x="450" y="883" text-anchor="middle" dominant-baseline="central" style="font-size:14px;font-weight:700;fill:#9FE1CB;">Archivierung · SharePoint</text>
         <text x="450" y="905" text-anchor="middle" dominant-baseline="central" style="font-size:11.5px;fill:#5DCAA5;">GoBD-konform · DSGVO · Audit-Trail</text>
 
         <!-- arrows to outputs -->
-        <path d="M370,926 C370,965 220,965 185,990" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.4" marker-end="url(#aGray)"></path>
-        <line x1="450" y1="926" x2="450" y2="990" stroke="rgba(255,255,255,0.3)" stroke-width="1.4" marker-end="url(#aGray)"></line>
-        <path d="M530,926 C530,965 680,965 715,990" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.4" marker-end="url(#aGray)"></path>
+        <path d="M340,926 C340,962 170,962 160,990" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.4" marker-end="url(#aGray)"></path>
+        <path d="M420,926 C420,962 365,962 365,990" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.4" marker-end="url(#aGray)"></path>
+        <path d="M480,926 C480,962 570,962 570,990" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.4" marker-end="url(#aGray)"></path>
+        <path d="M560,926 C560,962 765,962 775,990" fill="none" stroke="#4D8FD6" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#aBlue)"></path>
 
-        <rect x="80" y="994" width="210" height="50" rx="8" fill="#243D55" stroke="rgba(255,255,255,0.18)" stroke-width="1"></rect>
-        <text x="185" y="1019" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;font-weight:600;fill:rgba(255,255,255,0.85);">DATEV / Lexoffice</text>
-        <rect x="345" y="994" width="210" height="50" rx="8" fill="#243D55" stroke="rgba(255,255,255,0.18)" stroke-width="1"></rect>
-        <text x="450" y="1019" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;font-weight:600;fill:rgba(255,255,255,0.85);">NEVARIS / BRZ</text>
-        <rect x="610" y="994" width="210" height="50" rx="8" fill="#243D55" stroke="rgba(255,255,255,0.18)" stroke-width="1"></rect>
-        <text x="715" y="1019" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;font-weight:600;fill:rgba(255,255,255,0.85);">SAP / Dynamics</text>
+        <rect x="70" y="994" width="180" height="50" rx="8" fill="#47627F" stroke="rgba(255,255,255,0.18)" stroke-width="1"></rect>
+        <text x="160" y="1019" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;font-weight:600;fill:rgba(255,255,255,0.85);">DATEV / Lexoffice</text>
+        <rect x="275" y="994" width="180" height="50" rx="8" fill="#47627F" stroke="rgba(255,255,255,0.18)" stroke-width="1"></rect>
+        <text x="365" y="1019" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;font-weight:600;fill:rgba(255,255,255,0.85);">NEVARIS / BRZ</text>
+        <rect x="480" y="994" width="180" height="50" rx="8" fill="#47627F" stroke="rgba(255,255,255,0.18)" stroke-width="1"></rect>
+        <text x="570" y="1019" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;font-weight:600;fill:rgba(255,255,255,0.85);">SAP / Dynamics</text>
+        <rect x="685" y="994" width="180" height="50" rx="8" fill="rgba(77,143,214,0.18)" stroke="#4D8FD6" stroke-width="1"></rect>
+        <text x="775" y="1011" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;font-weight:700;fill:#B5D4F4;">API-Export</text>
+        <text x="775" y="1030" text-anchor="middle" dominant-baseline="central" style="font-size:11px;fill:#B5D4F4;">anbindbar per REST API</text>
       </svg>
     </div><!-- end wf-svg-wrap -->
-
-    <!-- Integration pills -->
-    <div style="margin-top:1.25rem;background:#162535;border:1px solid rgba(255,255,255,0.14);border-radius:8px;padding:1rem 1.25rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
-      <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#E8A020;white-space:nowrap;">REST API Integration</div>
-      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-        <span style="padding:0.3rem 0.75rem;border-radius:4px;font-size:0.75rem;font-weight:600;background:#243D55;border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.8);">NEVARIS</span>
-        <span style="padding:0.3rem 0.75rem;border-radius:4px;font-size:0.75rem;font-weight:600;background:#243D55;border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.8);">BRZ</span>
-        <span style="padding:0.3rem 0.75rem;border-radius:4px;font-size:0.75rem;font-weight:600;background:#243D55;border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.8);">RIB iTWO</span>
-        <span style="padding:0.3rem 0.75rem;border-radius:4px;font-size:0.75rem;font-weight:600;background:#243D55;border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.8);">DATEV</span>
-        <span style="padding:0.3rem 0.75rem;border-radius:4px;font-size:0.75rem;font-weight:600;background:#243D55;border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.8);">Microsoft Dynamics</span>
-        <span style="padding:0.3rem 0.75rem;border-radius:4px;font-size:0.75rem;font-weight:600;background:#243D55;border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.8);">SAP</span>
-        <span style="padding:0.3rem 0.75rem;border-radius:4px;font-size:0.75rem;font-weight:600;background:#243D55;border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.8);">DocuWare</span>
-        <span style="padding:0.3rem 0.75rem;border-radius:4px;font-size:0.75rem;font-weight:600;background:#243D55;border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.8);">Lexoffice</span>
-      </div>
     </div>
-
   </div>
 </section>
+
 <div class="motto-banner">
   <h2>Volle Kontrolle. <span>Null Chaos.</span> Jederzeit.</h2>
 </div>
-<section class="onboarding" id="onboarding">
-  <div class="section-inner">
-    <div class="section-label">Einstieg ohne Risiko</div>
-    <h2 class="section-title">KI-Belegverarbeitung einführen — vom Piloten zum Produktivbetrieb in wenigen Wochen</h2>
-    <div class="onboarding-intro">
-      <div>
-        <p class="section-sub" style="margin-bottom:1rem">Wir starten mit einem kostenlosen Piloten direkt mit Ihren echten Belegen — Sie entscheiden danach.</p>
-        <div class="pilot-badge">
-          <div class="pilot-badge-bar"></div>
-          <div class="pilot-badge-text">
-            <h4>Kostenloses Pilotprojekt inklusive</h4>
-            <p>Wir automatisieren Ihre Belegverarbeitung testweise mit Ihren eigenen Belegen — Rechnungen, Lieferscheine, Wiegekarten — unverbindlich, kostenlos, in wenigen Tagen live. Kein Risiko. Kein Invest.</p>
-          </div>
-        </div>
-      </div>
-      <div class="process-flow">
-        <div class="flow-step"><div class="flow-num">1</div><div class="flow-body"><div class="flow-title">Anforderungsaufnahme</div><div class="flow-desc">Kurzes Gespräch, ca. 30 Minuten.</div></div></div>
-        <div class="flow-step"><div class="flow-num">2</div><div class="flow-body"><div class="flow-title">Kostenloses Pilotprojekt</div><div class="flow-desc">Mit Ihren eigenen Belegen — unverbindlich, in wenigen Tagen live.</div></div></div>
-        <div class="flow-step"><div class="flow-num">3</div><div class="flow-body"><div class="flow-title">Live-Demo &amp; Ergebnis</div><div class="flow-desc">Automatisierte Verarbeitung mit echten Zahlen erleben.<div class="flow-decision-wrap"><span class="flow-tag-yes">Überzeugend: weiter</span><span class="flow-tag-no">Nicht passend: Stop</span><span class="flow-no-risk">Keine Kosten. Kein Risiko.</span></div></div></div></div>
-        <div class="flow-step"><div class="flow-num">4</div><div class="flow-body"><div class="flow-title">Maßgeschneidertes Angebot</div><div class="flow-desc">Individuell auf Ihre Anforderungen.<div class="flow-decision-wrap"><span class="flow-tag-yes">Angenommen: Deployment</span><span class="flow-tag-no">Abgelehnt: Stop</span></div></div></div></div>
-        <div class="flow-step"><div class="flow-num">5</div><div class="flow-body"><div class="flow-title">Deployment &amp; Testphase</div><div class="flow-desc">In Ihrem eigenen Microsoft-Tenant — DSGVO-konform.</div></div></div>
-        <div class="flow-step"><div class="flow-num">6</div><div class="flow-body" style="padding-bottom:0"><div class="flow-title">Go-Live</div><div class="flow-desc">Produktivbetrieb mit L4C-Support — Autopilot ab Tag 1.</div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="benefits" id="vorteile">
+
+
+<section class="compare" id="vorteile">
   <div class="section-inner">
     <div class="section-label">Vorteile</div>
-    <h2 class="section-title">Digitale Rechnungsverarbeitung — gebaut für die Anforderungen im Bau</h2>
-    <p class="section-sub">Projektkostenrechnung, Subunternehmer, VOB-Rechnungen und mobile Bauleiter — alles berücksichtigt.</p>
-    <div class="benefits-grid">
-      <div class="benefit-card"><div class="benefit-label">Kostenkontrolle</div><h4>Echtzeit-Projektkostenkontrolle</h4><p>Projektkosten sofort sichtbar — jeder Beleg landet automatisch beim richtigen Bauprojekt.</p></div>
-      <div class="benefit-card"><div class="benefit-label">Mobilität</div><h4>Mobile Freigabe für Bauleiter</h4><p>Bauleiter genehmigen direkt aus Microsoft Teams auf dem Smartphone — mit Prüfprotokoll.</p></div>
-      <div class="benefit-card"><div class="benefit-label">Compliance</div><h4>VOB-Abschlagsrechnungen</h4><p>Verarbeitung nach VOB — inklusive Mengenabgleich und vollständigem Prüfprotokoll.</p></div>
-      <div class="benefit-card"><div class="benefit-label">Fristen</div><h4>Skonto-Fristen nie mehr verpassen</h4><p>Automatische Eskalation bei drohenden Fristüberschreitungen mit aktiver Erinnerung.</p></div>
-      <div class="benefit-card"><div class="benefit-label">Datenschutz</div><h4>Ihre Daten bleiben bei Ihnen</h4><p>Alle Daten im eigenen Microsoft-Tenant — DSGVO- und GoBD-konform, keine Weitergabe.</p></div>
-      <div class="benefit-card"><div class="benefit-label">Integration</div><h4>Integration ohne Neuprojekt</h4><p>Outlook, Teams, SharePoint, Power Automate. Kein neues Tool. Kein neues Login.</p></div>
-    </div>
-  </div>
-</section>
-<section class="compare">
-  <div class="section-inner">
-    <div class="section-label">Vergleich</div>
     <h2 class="section-title">Rechnungsautomatisierung im Bauunternehmen — Vorher und Nachher</h2>
-    <p class="section-sub">Was sich mit BelegPilot konkret ändert.</p>
+    <p class="section-sub">Projektkosten, Subunternehmer, VOB-Rechnungen und mobile Bauleiter — was sich mit BelegPilot konkret ändert.</p>
     <div class="compare-table">
       <div class="compare-col before">
         <h3>Ohne BelegPilot</h3>
-        <div class="compare-item"><div class="ci-dot">x</div>Rechnungen per E-Mail und Fax</div>
+        <div class="compare-item"><div class="ci-dot">x</div>Rechnungen per E-Mail, auf Papier und verstreut</div>
         <div class="compare-item"><div class="ci-dot">x</div>Wiegekarten manuell erfasst</div>
         <div class="compare-item"><div class="ci-dot">x</div>Kein Überblick über offene Rechnungen</div>
         <div class="compare-item"><div class="ci-dot">x</div>Skonti werden regelmäßig verpasst</div>
         <div class="compare-item"><div class="ci-dot">x</div>Mengen und Preise nur stichprobenartig geprüft</div>
+        <div class="compare-item"><div class="ci-dot">x</div>Freigaben bleiben beim Bauleiter im Büro liegen</div>
+        <div class="compare-item"><div class="ci-dot">x</div>VOB-Abschlagsrechnungen von Hand nachgerechnet</div>
         <div class="compare-item"><div class="ci-dot">x</div>Kostenstellen falsch zugeordnet</div>
         <div class="compare-item"><div class="ci-dot">x</div>Papierarchiv oder chaotische Ordner</div>
         <div class="compare-item"><div class="ci-dot">x</div>Keine Echtzeit-Kostenkontrolle</div>
@@ -859,8 +1048,10 @@ footer .nav-logo span{color:#E8A020!important;}
         <div class="compare-item"><div class="ci-dot">✓</div>Belege automatisch aus allen Kanälen</div>
         <div class="compare-item"><div class="ci-dot">✓</div>Wiegekarten digital und zugeordnet</div>
         <div class="compare-item"><div class="ci-dot">✓</div>Echtzeit-Statusübersicht nach Projekt</div>
-        <div class="compare-item"><div class="ci-dot">✓</div>Automatische Skonto-Eskalation</div>
+        <div class="compare-item"><div class="ci-dot">✓</div>Erinnerung, bevor die Skonto-Frist abläuft</div>
         <div class="compare-item"><div class="ci-dot">✓</div>Jede Menge und jeder Preis automatisch geprüft</div>
+        <div class="compare-item"><div class="ci-dot">✓</div>Mobile Freigabe in Teams — auch von der Baustelle</div>
+        <div class="compare-item"><div class="ci-dot">✓</div>VOB-Abschlagsrechnungen mit Mengenabgleich</div>
         <div class="compare-item"><div class="ci-dot">✓</div>KI-gestützte Kostenstellen-Zuordnung</div>
         <div class="compare-item"><div class="ci-dot">✓</div>GoBD-konforme SharePoint-Ablage</div>
         <div class="compare-item"><div class="ci-dot">✓</div>Projektkosten sofort sichtbar</div>
@@ -872,14 +1063,40 @@ footer .nav-logo span{color:#E8A020!important;}
       <table class="bp-compare">
         <thead><tr><th scope="col"></th><th scope="col">Typische Rechnungs&shy;software</th><th scope="col" class="bp-col-us">BelegPilot</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Wo liegen Ihre Daten?</th><td>In der Cloud des Anbieters</td><td class="bp-col-us">Im eigenen Microsoft-365-Tenant</td></tr>
+          <tr><th scope="row">Wo liegen Ihre Daten?</th><td>In der Cloud des Anbieters</td><td class="bp-col-us">In Ihrem eigenen Microsoft 365</td></tr>
           <tr><th scope="row">Abgleich</th><td>Meist Rechnung ↔ Bestellung</td><td class="bp-col-us">Rechnung ↔ Lieferschein ↔ Wiegekarte</td></tr>
-          <tr><th scope="row">Preisprüfung</th><td>Meist manuell durch die Buchhaltung</td><td class="bp-col-us">Automatisch gegen Angebot &amp; Listenpreis</td></tr>
+          <tr><th scope="row">Preisprüfung</th><td>Nur gegen eine im System erfasste Bestellung</td><td class="bp-col-us">Direkt gegen Ihr Angebot &amp; Ihre Preisliste – auch ohne Bestellsystem</td></tr>
           <tr><th scope="row">Zuordnung</th><td>Allgemeine Kontierung</td><td class="bp-col-us">Automatisch nach Bauvorhaben &amp; Kostenstelle</td></tr>
           <tr><th scope="row">Freigabe</th><td>Eigene App oder eigenes Portal</td><td class="bp-col-us">Direkt in Microsoft Teams</td></tr>
           <tr><th scope="row">Ablage</th><td>Archiv beim Anbieter</td><td class="bp-col-us">GoBD-konform in Ihrem SharePoint</td></tr>
         </tbody>
       </table>
+    </div>
+  </div>
+</section>
+<section class="onboarding" id="onboarding">
+  <div class="section-inner">
+    <div class="section-label">Einstieg ohne Risiko</div>
+    <h2 class="section-title">KI-Belegverarbeitung einführen — vom Piloten zum Produktivbetrieb in wenigen Wochen</h2>
+    <div class="onboarding-intro">
+      <div>
+        <p class="section-sub" style="margin-bottom:1rem">Wir starten mit einem kostenlosen Piloten direkt mit Ihren echten Belegen — Sie entscheiden danach.</p>
+        <div class="pilot-badge">
+          <div class="pilot-badge-bar"></div>
+          <div class="pilot-badge-text">
+            <h4>Kostenloses Pilotprojekt inklusive</h4>
+            <p>Wir automatisieren Ihre Belegverarbeitung testweise mit Ihren eigenen Belegen — Rechnungen, Lieferscheine, Wiegekarten — unverbindlich, kostenlos, in wenigen Tagen live. Kein Risiko. Keine Investition.</p>
+          </div>
+        </div>
+      </div>
+      <div class="process-flow">
+        <div class="flow-step"><div class="flow-num">1</div><div class="flow-body"><div class="flow-title">Anforderungsaufnahme</div><div class="flow-desc">Kurzes Gespräch, ca. 30 Minuten.</div></div></div>
+        <div class="flow-step"><div class="flow-num">2</div><div class="flow-body"><div class="flow-title">Kostenloses Pilotprojekt</div><div class="flow-desc">Mit Ihren eigenen Belegen — unverbindlich, in wenigen Tagen live.</div></div></div>
+        <div class="flow-step"><div class="flow-num">3</div><div class="flow-body"><div class="flow-title">Live-Demo &amp; Ergebnis</div><div class="flow-desc">Automatisierte Verarbeitung mit echten Zahlen erleben.<div class="flow-decision-wrap"><span class="flow-tag-yes">Überzeugend: weiter</span><span class="flow-tag-no">Nicht passend: Stop</span><span class="flow-no-risk">Keine Kosten. Kein Risiko.</span></div></div></div></div>
+        <div class="flow-step"><div class="flow-num">4</div><div class="flow-body"><div class="flow-title">Maßgeschneidertes Angebot</div><div class="flow-desc">Individuell auf Ihre Anforderungen.<div class="flow-decision-wrap"><span class="flow-tag-yes">Angenommen: Einrichtung</span><span class="flow-tag-no">Abgelehnt: Stop</span></div></div></div></div>
+        <div class="flow-step"><div class="flow-num">5</div><div class="flow-body"><div class="flow-title">Einrichtung &amp; Testphase</div><div class="flow-desc">In Ihrem eigenen Microsoft 365 — DSGVO-konform.</div></div></div>
+        <div class="flow-step"><div class="flow-num">6</div><div class="flow-body" style="padding-bottom:0"><div class="flow-title">Go-Live</div><div class="flow-desc">Produktivbetrieb mit L4C-Support — läuft ab dem ersten Tag.</div></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -889,13 +1106,17 @@ footer .nav-logo span{color:#E8A020!important;}
       <div>
         <div class="section-label">Technologie</div>
         <h2 class="section-title">Belegverarbeitung nativ in Ihrer Microsoft 365-Umgebung — ohne neues Tool</h2>
-        <p class="section-sub">Direkt auf Ihrer bestehenden Microsoft 365-Lizenz — Ihre Daten bleiben in Ihrem eigenen Tenant. Kein neues Tool. Kein neues Login.</p>
+        <p class="section-sub">Direkt auf Ihrer bestehenden Microsoft 365-Lizenz — Ihre Daten bleiben in Ihrem eigenen Microsoft 365. Kein neues Tool. Kein neues Login.</p>
       </div>
       <div class="ms-logos">
         <div class="ms-logo-box">Outlook</div><div class="ms-logo-box">Teams</div>
         <div class="ms-logo-box">SharePoint</div><div class="ms-logo-box">Power Automate</div>
         <div class="ms-logo-box">Power BI</div><div class="ms-logo-box">Azure AI</div>
       </div>
+    </div>
+    <div class="integ-row">
+      <span class="integ-label">Anbindung per REST API oder DATEV-Schnittstelle</span>
+      <span class="integ">DATEV</span><span class="integ">NEVARIS</span><span class="integ">BRZ</span><span class="integ">RIB iTWO</span><span class="integ">Microsoft Dynamics</span><span class="integ">SAP</span><span class="integ">DocuWare</span><span class="integ">Lexoffice</span>
     </div>
   </div>
 </section>
@@ -934,7 +1155,7 @@ footer .nav-logo span{color:#E8A020!important;}
   <div class="section-inner">
     <div class="section-label">FAQ</div>
     <h2 class="section-title">Häufige Fragen zur automatischen Belegverarbeitung</h2>
-    <p class="section-sub">Alles, was CEOs und Geschäftsführer vor dem Start wissen wollen.</p>
+    <p class="section-sub">Alles, was Geschäftsführer vor dem Start wissen wollen.</p>
     <div style="display:flex;flex-direction:column;gap:1rem;max-width:800px;">
 
       <details style="background:var(--navy-card);border:1px solid var(--border-mid);border-radius:8px;padding:1.5rem;">
@@ -950,7 +1171,7 @@ footer .nav-logo span{color:#E8A020!important;}
           Wie lange dauert die Einführung der KI-Belegverarbeitung?
           <span style="color:#9A6408;font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
         </summary>
-        <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">Das Pilotprojekt ist in wenigen Tagen live — ohne IT-Projekt, ohne Schulung. Der vollständige Produktivbetrieb dauert je nach Belegvolumen und ERP-Integration typischerweise 4–8 Wochen. Wir deployen direkt in Ihrem bestehenden Microsoft 365-Tenant.</p>
+        <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">Das Pilotprojekt ist in wenigen Tagen live — ohne IT-Projekt, ohne Schulung. Der vollständige Produktivbetrieb dauert je nach Belegvolumen und ERP-Integration typischerweise 4–8 Wochen. Wir richten BelegPilot direkt in Ihrem bestehenden Microsoft 365 ein.</p>
       </details>
 
       <details style="background:var(--navy-card);border:1px solid var(--border-mid);border-radius:8px;padding:1.5rem;">
@@ -958,7 +1179,7 @@ footer .nav-logo span{color:#E8A020!important;}
           Funktioniert BelegPilot auch mit DATEV und bestehenden ERP-Systemen wie NEVARIS oder BRZ?
           <span style="color:#9A6408;font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
         </summary>
-        <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">Ja. BelegPilot ist nativ mit DATEV, NEVARIS, BRZ, RIB iTWO, Microsoft Dynamics und SAP integrierbar. Die strukturierte Datenübergabe erfolgt per REST API oder DATEV-Schnittstelle — ohne Medienbruch und ohne doppelte Erfassung.</p>
+        <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">Ja. BelegPilot ist an DATEV, NEVARIS, BRZ, RIB iTWO, Microsoft Dynamics und SAP anbindbar – per REST API oder DATEV-Schnittstelle. Die Daten werden strukturiert übergeben — ohne Medienbruch und ohne doppelte Erfassung.</p>
       </details>
 
       <details style="background:var(--navy-card);border:1px solid var(--border-mid);border-radius:8px;padding:1.5rem;">
@@ -966,7 +1187,7 @@ footer .nav-logo span{color:#E8A020!important;}
           Sind die Daten DSGVO-konform und GoBD-sicher?
           <span style="color:#9A6408;font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
         </summary>
-        <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">Alle Daten bleiben ausschließlich in Ihrem eigenen Microsoft 365-Tenant — es gibt keinen Datentransfer zu externen Servern. Die Archivierung in SharePoint ist GoBD-konform mit vollständigem Audit-Trail. Betriebsprüfungssicher ab Tag 1.</p>
+        <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">Alle Daten bleiben ausschließlich in Ihrem eigenen Microsoft 365 — es gibt keinen Datentransfer zu externen Servern. Die Archivierung in SharePoint ist GoBD-konform mit vollständigem Audit-Trail. Betriebsprüfungssicher ab Tag 1.</p>
       </details>
 
       <details style="background:var(--navy-card);border:1px solid var(--border-mid);border-radius:8px;padding:1.5rem;">
@@ -982,7 +1203,7 @@ footer .nav-logo span{color:#E8A020!important;}
           Wie viel spart ein Bauunternehmen mit automatisierter Belegverarbeitung konkret?
           <span style="color:#9A6408;font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
         </summary>
-        <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">Bei einem mittelständischen Bauunternehmen mit 50 Mitarbeitenden und ca. 320 Belegen pro Monat rechnen wir mit rund 70% Zeitersparnis bei der Belegverarbeitung. Bei versteckten Kosten von rund 46.000 EUR pro Jahr ergibt das ein Einsparpotenzial von ca. 36.000 EUR jährlich — durch eingesparte Personalstunden (bei 30 EUR/Std.), vermiedene Skontoverluste und weniger Fehlerkosten.</p>
+        <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">Bei einem mittelständischen Bauunternehmen mit 50 Mitarbeitenden und ca. 320 Belegen pro Monat rechnen wir mit rund 70% Zeitersparnis bei der Belegverarbeitung. Bei versteckten Kosten von rund 46.000 EUR pro Jahr ergibt das ein Einsparpotenzial von bis zu 36.000 EUR jährlich — durch eingesparte Personalstunden (bei 30 EUR/Std.), vermiedene Skontoverluste und weniger Fehlerkosten.</p>
       </details>
 
       <details style="background:var(--navy-card);border:1px solid var(--border-mid);border-radius:8px;padding:1.5rem;">
@@ -998,7 +1219,15 @@ footer .nav-logo span{color:#E8A020!important;}
           Wie prüft BelegPilot Mengen und Preise auf der Rechnung?
           <span style="color:#9A6408;font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
         </summary>
-        <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">BelegPilot gleicht jede Rechnungsposition automatisch ab: Mengen gegen Lieferschein und Wiegekarte, Preise gegen das Angebot und den vereinbarten Listenpreis. Weicht etwas ab, wird die Freigabe gestoppt und der zuständige Bauleiter sieht die Abweichung direkt in Microsoft Teams.</p>
+        <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">BelegPilot gleicht jede Rechnungsposition automatisch ab: Mengen gegen Lieferschein und Wiegekarte, Preise gegen das Angebot und die Preisliste – inklusive Rabatten und Zuschlägen. Angebot oder Preisliste als PDF genügen, eine Bestellung im System ist nicht nötig. Weicht etwas ab, wird die Freigabe gestoppt und der zuständige Bauleiter sieht die Abweichung direkt in Microsoft Teams.</p>
+      </details>
+
+      <details style="background:var(--navy-card);border:1px solid var(--border-mid);border-radius:8px;padding:1.5rem;">
+        <summary style="font-weight:600;font-size:.97rem;color:var(--white);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;">
+          Wie ordnet BelegPilot Belege dem richtigen Projekt und der richtigen Kostenstelle zu?
+          <span style="color:#9A6408;font-size:1.2rem;flex-shrink:0;margin-left:1rem;">+</span>
+        </summary>
+        <p style="margin-top:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.7;">Über die Baustellenadresse oder die Projektnummer auf dem Lieferschein oder der Rechnung. Zusätzlich nutzt BelegPilot die Bestell- oder Kommissionsnummer und den verknüpften Lieferschein: Die Rechnung übernimmt dann dessen Projekt und Kostenstelle. So landet jeder Beleg automatisch auf der richtigen Projekt- und Kostenstellennummer – die Projektkosten sind sofort aktuell.</p>
       </details>
 
     </div>
@@ -1030,7 +1259,7 @@ footer .nav-logo span{color:#E8A020!important;}
       "name": "Funktioniert BelegPilot auch mit DATEV und bestehenden ERP-Systemen wie NEVARIS oder BRZ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ja. BelegPilot ist nativ mit DATEV, NEVARIS, BRZ, RIB iTWO, Microsoft Dynamics und SAP integrierbar. Die strukturierte Datenübergabe erfolgt per REST API oder DATEV-Schnittstelle — ohne Medienbruch."
+        "text": "Ja. BelegPilot ist an DATEV, NEVARIS, BRZ, RIB iTWO, Microsoft Dynamics und SAP anbindbar – per REST API oder DATEV-Schnittstelle. Die Daten werden strukturiert übergeben — ohne Medienbruch."
       }
     },
     {
@@ -1038,7 +1267,7 @@ footer .nav-logo span{color:#E8A020!important;}
       "name": "Sind die Daten DSGVO-konform und GoBD-sicher?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Alle Daten bleiben ausschließlich in Ihrem eigenen Microsoft 365-Tenant. Die Archivierung in SharePoint ist GoBD-konform mit vollständigem Audit-Trail. Betriebsprüfungssicher ab Tag 1."
+        "text": "Alle Daten bleiben ausschließlich in Ihrem eigenen Microsoft 365. Die Archivierung in SharePoint ist GoBD-konform mit vollständigem Audit-Trail. Betriebsprüfungssicher ab Tag 1."
       }
     },
     {
@@ -1054,7 +1283,7 @@ footer .nav-logo span{color:#E8A020!important;}
       "name": "Wie viel spart ein Bauunternehmen mit automatisierter Belegverarbeitung konkret?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Bei einem mittelständischen Bauunternehmen mit 50 Mitarbeitenden und ca. 320 Belegen pro Monat rechnen wir mit rund 70% Zeitersparnis und einem Einsparpotenzial von ca. 36.000 EUR pro Jahr bei versteckten Kosten von rund 46.000 EUR."
+        "text": "Bei einem mittelständischen Bauunternehmen mit 50 Mitarbeitenden und ca. 320 Belegen pro Monat rechnen wir mit rund 70% Zeitersparnis und einem Einsparpotenzial von bis zu 36.000 EUR pro Jahr bei versteckten Kosten von rund 46.000 EUR."
       }
     },
     {
@@ -1070,7 +1299,15 @@ footer .nav-logo span{color:#E8A020!important;}
       "name": "Wie prüft BelegPilot Mengen und Preise auf der Rechnung?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "BelegPilot gleicht jede Rechnungsposition automatisch ab: Mengen gegen Lieferschein und Wiegekarte, Preise gegen das Angebot und den vereinbarten Listenpreis. Weicht etwas ab, wird die Freigabe gestoppt und der zuständige Bauleiter sieht die Abweichung direkt in Microsoft Teams."
+        "text": "BelegPilot gleicht jede Rechnungsposition automatisch ab: Mengen gegen Lieferschein und Wiegekarte, Preise gegen das Angebot und die Preisliste – inklusive Rabatten und Zuschlägen. Angebot oder Preisliste als PDF genügen, eine Bestellung im System ist nicht nötig. Weicht etwas ab, wird die Freigabe gestoppt und der zuständige Bauleiter sieht die Abweichung direkt in Microsoft Teams."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Wie ordnet BelegPilot Belege dem richtigen Projekt und der richtigen Kostenstelle zu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Über die Baustellenadresse oder die Projektnummer auf dem Lieferschein oder der Rechnung. Zusätzlich nutzt BelegPilot die Bestell- oder Kommissionsnummer und den verknüpften Lieferschein: Die Rechnung übernimmt dann dessen Projekt und Kostenstelle. So landet jeder Beleg automatisch auf der richtigen Projekt- und Kostenstellennummer – die Projektkosten sind sofort aktuell."
       }
     }
   ]
@@ -1086,9 +1323,10 @@ footer .nav-logo span{color:#E8A020!important;}
       <h5>Produkt</h5>
       <ul>
         <li><a href="#problem">Das Problem</a></li>
+        <li><a href="#herz">Preisprüfung &amp; Zuordnung</a></li>
         <li><a href="#how">So funktioniert es</a></li>
-        <li><a href="#onboarding">Pilotprojekt</a></li>
         <li><a href="#vorteile">Vorteile</a></li>
+        <li><a href="#onboarding">Pilotprojekt</a></li>
       </ul>
     </div>
     <div class="footer-col">
