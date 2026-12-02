@@ -606,6 +606,24 @@ footer .nav-logo span{color:#E8A020!important;}
 .hs-n{flex-shrink:0;width:1.6rem;height:1.6rem;border-radius:50%;background:#0D1B2A;color:#F5C05A;font-weight:700;font-size:.78rem;display:flex;align-items:center;justify-content:center;}
 @media(max-width:1000px){.hero-steps{grid-template-columns:repeat(3,1fr);}}
 @media(max-width:600px){.hero-steps{grid-template-columns:1fr;gap:.75rem;}.hero-steps-wrap{margin-top:2rem;}}
+.pb{background:#F7F9FB;padding:5rem 2rem;border-bottom:1px solid #E8EDF2;}
+.pb-inner{max-width:1100px;margin:0 auto;}
+.pb-label{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9A6408;margin-bottom:.8rem;}
+.pb h2{font-family:var(--serif);font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.18;color:#0D1B2A;max-width:860px;}
+.pb h2 em{font-style:normal;color:#B87508;}
+.pb-lead{margin-top:1rem;max-width:760px;color:#4A5A6A;line-height:1.7;}
+.pb-grid{margin-top:2rem;display:grid;grid-template-columns:1fr 1.35fr;gap:0;background:#FFFFFF;border:1px solid #E1E7ED;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(13,27,42,.06);}
+.pb-col+.pb-col{border-left:1px solid #E1E7ED;}
+.pb-colh{padding:.9rem 1.2rem;font-weight:700;color:#0D1B2A;background:#F3F5F8;border-bottom:1px solid #E1E7ED;font-size:.95rem;}
+.pb-colh span{font-weight:500;color:#6B7C8D;font-size:.82rem;margin-left:.35rem;}
+.pb ul{list-style:none;margin:0;padding:.4rem 1.2rem 1rem;}
+.pb li{display:flex;gap:.6rem;padding:.85rem 0;border-bottom:1px solid #EEF2F5;font-size:.9rem;line-height:1.6;color:#2A3A4A;}
+.pb li:last-child{border-bottom:0;}
+.pb .x{color:#E5484D;font-weight:800;flex-shrink:0;line-height:1.6;}
+.pb li p{margin:0;}
+.pb-tag{display:inline-block;margin-bottom:.3rem;padding:.15rem .55rem;border-radius:999px;background:#FFF4DD;border:1px solid #F3D9A4;color:#8A5A06;font-size:.72rem;font-weight:700;letter-spacing:.02em;}
+.pb-note{margin-top:.9rem;font-size:.8rem;color:#8A99A8;}
+@media(max-width:800px){.pb{padding:3.5rem 1.25rem;}.pb-grid{grid-template-columns:1fr;}.pb-col+.pb-col{border-left:0;border-top:1px solid #E1E7ED;}}
 </style>
 </head>
 <body>
@@ -654,13 +672,13 @@ footer .nav-logo span{color:#E8A020!important;}
     <div class="pc-wrap">
       <img class="pc-robot" src="assets/belegpilot-roboter.webp" alt="BelegPilot-Roboter mit gelbem Bauhelm" width="440" height="759">
     <div class="hero-card pc">
-      <div class="pc-head"><div><div class="pc-kicker">KI-Prüfung · Beispiel</div><div class="pc-title">RE-0412 · Kieswerk B · BV 24-117</div></div><span class="pc-stop">Freigabe gestoppt</span></div>
+      <div class="pc-head"><div><div class="pc-kicker">Echter Befund · Kundenprojekt</div><div class="pc-title">Rechnung Transportbeton · anonymisiert</div></div><span class="pc-stop">Freigabe gestoppt</span></div>
       <div class="pc-row pc-th"><div>Position</div><div>Angebot / Lieferschein</div><div>Rechnung</div><div>Ergebnis</div></div>
-      <div class="pc-row"><div class="pc-pos"><strong>Schotter 0/32</strong><span>Preis gegen Angebot</span></div><div class="pc-val">18,50 €/t</div><div class="pc-val">21,00 €/t</div><div class="pc-res bad">+2,50 €/t</div></div>
-      <div class="pc-row"><div class="pc-pos"><strong>Schotter 0/32</strong><span>Menge gegen Lieferschein</span></div><div class="pc-val">12,0 t</div><div class="pc-val">14,0 t</div><div class="pc-res bad">+2,0 t</div></div>
-      <div class="pc-row"><div class="pc-pos"><strong>Maut</strong><span>gegen Angebot</span></div><div class="pc-val">nicht vereinbart</div><div class="pc-val">12,40 €</div><div class="pc-res bad">+12,40 €</div></div>
-      <div class="pc-row"><div class="pc-pos"><strong>Fracht</strong><span>gegen Angebot</span></div><div class="pc-val">85,00 €</div><div class="pc-val">85,00 €</div><div class="pc-res ok">OK</div></div>
-      <div class="pc-foot"><strong>3 Abweichungen erkannt.</strong> Der Bauleiter sieht sie sofort in Teams – gezahlt wird erst nach Klärung.</div>
+      <div class="pc-row"><div class="pc-pos"><strong>Lagerzufuhr-Mindestfracht</strong><span>Preis gegen Angebot</span></div><div class="pc-val">20,00 €</div><div class="pc-val">50,00 €</div><div class="pc-res bad">+30,00 €</div></div>
+      <div class="pc-row"><div class="pc-pos"><strong>Energiezuschlag</strong><span>gegen Preisliste</span></div><div class="pc-val">nicht vereinbart</div><div class="pc-val">berechnet</div><div class="pc-res bad">nicht vereinbart</div></div>
+      <div class="pc-row"><div class="pc-pos"><strong>Kranentladung pro Palette</strong><span>gegen Angebot</span></div><div class="pc-val">nicht im Angebot</div><div class="pc-val">berechnet</div><div class="pc-res bad">nicht vereinbart</div></div>
+      <div class="pc-row"><div class="pc-pos"><strong>Mautzuschlag</strong><span>Menge gegen Lieferschein</span></div><div class="pc-val">auf Lieferschein</div><div class="pc-val">fehlt</div><div class="pc-res bad">fehlt</div></div>
+      <div class="pc-foot"><strong>8 Befunde auf einer Rechnung – jeder mit Begründung.</strong> Der Bauleiter sieht sie sofort in Teams, gezahlt wird erst nach Klärung. <a href="#pruefbericht" style="color:#9A6408;font-weight:600">Prüfbericht ansehen →</a></div>
     </div>
     </div>
   </div>
@@ -711,6 +729,20 @@ footer .nav-logo span{color:#E8A020!important;}
     <a class="usp-more" href="#herz">So funktionieren Preisprüfung &amp; Zuordnung im Detail →</a>
   </div>
 </section>
+
+<section class="pb" id="pruefbericht" aria-labelledby="pb-h">
+  <div class="pb-inner">
+    <div class="pb-label">Aus einem echten Kundenprojekt</div>
+    <h2 id="pb-h">Die KI begründet jeden Befund – <em>und sagt, wenn sie sich nicht sicher ist.</em></h2>
+    <p class="pb-lead">Auszug aus dem Prüfbericht einer Transportbeton-Rechnung, anonymisiert. So steht das Ergebnis in Ihrer SharePoint-Liste – mit Artikelnummer, Angebotsposition und Seite.</p>
+    <div class="pb-grid">
+      <div class="pb-col"><div class="pb-colh">Prüfbericht Menge <span>gegen Lieferschein</span></div><ul><li><span class="x" aria-hidden="true">✕</span><div><p>Der Artikel <b>Mautzuschlag</b> ist auf dem Lieferschein vorhanden, wurde jedoch auf der zugehörigen Rechnung nicht gefunden.</p></div></li><li><span class="x" aria-hidden="true">✕</span><div><p>Der Artikel <b>Nachhaltigkeitsbeitrag</b> ist auf dem Lieferschein vorhanden, wurde jedoch auf der zugehörigen Rechnung nicht gefunden.</p></div></li><li><span class="x" aria-hidden="true">✕</span><div><p>Der Artikel <b>CO2-Abgabe</b> ist auf dem Lieferschein vorhanden, wurde jedoch auf der zugehörigen Rechnung nicht gefunden.</p></div></li></ul></div>
+      <div class="pb-col"><div class="pb-colh">Prüfbericht Preis <span>gegen Angebot &amp; Preisliste</span></div><ul><li><span class="x" aria-hidden="true">✕</span><div><span class="pb-tag">Keine Scheintreffer</span><p>Artikel-Nr. ••••0217 „1 Stufe Konsistenzerhöhung FM“ konnte in der Preisliste nicht gefunden werden. Seite 14 enthält zwar die Dienstleistung „Nachträgliche Konsistenzerhöhung“ (6,00 EUR/m³), die Artikelnummer stimmt jedoch nicht überein – <b>eine sichere Identität ist nicht gegeben</b>.</p></div></li><li><span class="x" aria-hidden="true">✕</span><div><p>Artikel-Nr. ••••5097 „Energiezuschlag“ konnte in der Preisliste nicht gefunden werden. Andere Zuschläge wie Mautzuschlag und CO2-Abgabe sind aufgeführt, sind jedoch keine sichere Entsprechung zum Energiezuschlag.</p></div></li><li><span class="x" aria-hidden="true">✕</span><div><span class="pb-tag">Richtige Position erkannt</span><p>Artikel ••011 erscheint zweimal im Angebot: Pos. 48 – „Lagerzufuhr-Mindestfracht“ – 20,00 EUR; Pos. 51 – „Lagerzufuhr-Mindestfracht <i>an Baustelle</i>“ – 50,00 EUR. Die Rechnungsbeschreibung entspricht ohne den Zusatz „an Baustelle“ Pos. 48. <b>Angebotspreis 20,00 EUR; berechnet wurden 50,00 EUR.</b></p></div></li><li><span class="x" aria-hidden="true">✕</span><div><span class="pb-tag">Nicht vereinbart</span><p>Artikel ••020 „Europalette“ ist in den vorliegenden Angebotspositionen nicht aufgeführt.</p></div></li><li><span class="x" aria-hidden="true">✕</span><div><p>Artikel ••010 „Kranentladung pro Palette“ ist in den vorliegenden Angebotspositionen nicht aufgeführt.</p></div></li></ul></div>
+    </div>
+    <p class="pb-note">Artikelnummern teilweise unkenntlich gemacht. Kunde und Lieferant auf Wunsch nicht genannt.</p>
+  </div>
+</section>
+
 <section class="problem" id="problem">
   <div class="section-inner">
     <div class="problem-grid">
