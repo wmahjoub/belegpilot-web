@@ -568,6 +568,43 @@ footer .nav-logo span{color:#E8A020!important;}
 .ob-panel .flow-no-risk{color:rgba(255,255,255,0.6);}
 .ob-panel .flow-decision-wrap{flex-direction:row!important;align-items:center!important;}
 @media(max-width:600px){.ob-panel{padding:1rem;}.ob-panel .process-flow{padding:1.4rem 1rem 1rem;}.ob-panel .flow-decision-wrap{flex-direction:column!important;align-items:flex-start!important;}}
+.hero h1{hyphens:manual!important;-webkit-hyphens:manual!important;}
+@media(max-width:380px){.bp-compare th,.bp-compare td{padding:.7rem .55rem;font-size:.8rem;word-break:break-word;hyphens:auto}.hero h1 span{white-space:normal!important}.hero h1{font-size:1.8rem}.hb-t{font-size:.92rem}}
+.hero-badge2{display:inline-flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:14px;background:#FFFFFF;border:1px solid #E8EDF2;box-shadow:0 8px 24px rgba(13,27,42,.08);margin-bottom:1.4rem;}
+.hb-ico{width:42px;height:42px;border-radius:11px;background:#0D1B2A;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.hb-t{display:block;font-family:var(--serif);font-weight:700;font-size:1rem;color:#0D1B2A;line-height:1.25;}
+.hb-s{display:block;font-size:.8rem;font-weight:600;color:#9A6408;margin-top:2px;}
+.hero-checks{list-style:none;margin:0 0 1.1rem;padding:0;display:grid;gap:.45rem;}
+.hero-checks li{position:relative;padding-left:1.9rem;font-size:1.05rem;color:#0D1B2A;}
+.hero-checks li::before{content:"✓";position:absolute;left:0;top:-1px;width:1.35rem;height:1.35rem;border-radius:50%;background:#E8A020;color:#0D1B2A;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center;}
+.hero-checks b{font-weight:700;}
+.pc{padding:1.5rem;background:#FFFFFF;border:1px solid #E8EDF2;}
+.pc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1rem;}
+.pc-kicker{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6B7C8D;}
+.pc-title{font-family:var(--serif);font-weight:700;font-size:1.05rem;color:#0D1B2A;margin-top:2px;}
+.pc-stop{background:#FDECEC;color:#B42318;border:1px solid #F5C2C0;font-size:.75rem;font-weight:700;padding:.35rem .7rem;border-radius:999px;white-space:nowrap;}
+.pc-row{display:grid;grid-template-columns:1.45fr 1fr .8fr .8fr;gap:.5rem;align-items:center;padding:.7rem .2rem;border-top:1px solid #EEF2F5;font-size:.86rem;color:#2A3A4A;}
+.pc-th{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8A99A8;border-top:0;padding-top:0;}
+.pc-pos strong{display:block;color:#0D1B2A;font-weight:600;}
+.pc-pos span{display:block;font-size:.74rem;color:#6B7C8D;}
+.pc-res{font-weight:700;text-align:center;padding:.3rem .4rem;border-radius:6px;font-size:.82rem;}
+.pc-res.bad{background:#FDECEC;color:#B42318;}
+.pc-res.ok{background:#E7F6EE;color:#1E7A4C;}
+.pc-foot{margin-top:.9rem;padding:.8rem 1rem;border-radius:8px;background:#FFF7E8;border:1px solid #F3D9A4;font-size:.85rem;line-height:1.55;color:#4A3A1A;}
+@media(max-width:600px){.pc{padding:1rem;}.pc-head{flex-direction:column;gap:.5rem;}.pc-row{grid-template-columns:1fr 1fr;row-gap:.25rem;}.pc-th{display:none;}.pc-pos{grid-column:1/-1;}.pc-val{font-size:.8rem;}.pc-val:nth-of-type(2)::before{content:"Soll: ";color:#8A99A8;}.pc-val:nth-of-type(3)::before{content:"Rechnung: ";color:#8A99A8;}.pc-res{grid-column:1/-1;text-align:left;}.hero-badge2{padding:6px 12px 6px 6px;}}
+.pc-wrap{position:relative;padding-top:150px;}
+.pc-robot{position:absolute;top:0;left:30px;width:178px;height:auto;z-index:0;filter:drop-shadow(0 10px 18px rgba(13,27,42,.16));pointer-events:none;}
+.pc-wrap .pc{position:relative;z-index:1;}
+@media(max-width:900px){.pc-wrap{padding-top:104px;}.pc-robot{left:22px;width:122px;}}
+.hero{flex-direction:column;}
+.hero-steps-wrap{position:relative;z-index:1;width:100%;max-width:1100px;margin:3rem auto 0;}
+.hero-steps{list-style:none;margin:0;padding:1.1rem 1.25rem;display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;background:#FFFFFF;border:1px solid #E8EDF2;border-radius:12px;box-shadow:0 6px 20px rgba(13,27,42,.06);}
+.hero-steps li{display:flex;gap:.65rem;align-items:flex-start;font-size:.82rem;line-height:1.4;color:#4A5A6A;}
+.hero-steps li strong{display:block;color:#0D1B2A;font-weight:600;}
+.hero-steps li em{display:block;font-style:normal;}
+.hs-n{flex-shrink:0;width:1.6rem;height:1.6rem;border-radius:50%;background:#0D1B2A;color:#F5C05A;font-weight:700;font-size:.78rem;display:flex;align-items:center;justify-content:center;}
+@media(max-width:1000px){.hero-steps{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:600px){.hero-steps{grid-template-columns:1fr;gap:.75rem;}.hero-steps-wrap{margin-top:2rem;}}
 </style>
 </head>
 <body>
@@ -598,39 +635,35 @@ footer .nav-logo span{color:#E8A020!important;}
 <section class="hero">
   <div class="hero-grid">
     <div>
-      <div class="hero-eyebrow">KI-Automatisierung für die Baubranche</div>
-      <h1>Vom Beleg-Chaos zur <em>Echtzeit-Kostenkontrolle</em> für jedes Bauprojekt</h1>
-      <p class="hero-tagline">Volle Kontrolle. Null Chaos. Jederzeit.</p>
-      <p class="hero-sub">BelegPilot prüft jeden Preis gegen Angebot und Preisliste – und bucht jeden Beleg auf die richtige Projekt- und Kostenstellennummer. Rechnungen, Lieferscheine, Wiegekarten: automatisch erfasst, geprüft und revisionssicher archiviert, direkt in Microsoft 365.</p>
+      <div class="hero-badge2"><span class="hb-ico"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E8A020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11l2 2 4-4"/></svg></span><span><span class="hb-t">KI-Rechnungsprüfung für Bauunternehmen</span><span class="hb-s">Preis gegen Angebot · Menge gegen Lieferschein</span></span></div>
+      <h1><span style="white-space:nowrap">Jede Rechnung</span> <span style="white-space:nowrap">geprüft –</span> <em>bevor Sie zahlen.</em></h1>
+      <ul class="hero-checks">
+        <li><b>Preis</b> gegen Ihr Angebot und Ihre Preisliste</li>
+        <li><b>Menge</b> gegen Lieferschein und Wiegekarte</li>
+      </ul>
+      <p class="hero-sub">Die KI liest Ihr Angebot als PDF und den Lieferschein, gleicht jede Rechnungsposition ab und stoppt die Freigabe bei Abweichungen. Keine Bestellung im System nötig – direkt in Ihrem Microsoft 365.</p>
       <div class="hero-buttons">
-        <a href="#onboarding" class="btn-primary">Kostenloses Pilotprojekt starten</a>
-        <a href="#rechner" class="btn-outline">Ersparnis berechnen</a>
+        <a href="https://bookings.cloud.microsoft/book/BelegPilot@Landau4Consulting.de/?ismsaljsauthenabled" target="_blank" rel="noopener" class="btn-primary">Kostenloses Pilotprojekt starten</a>
+        <a href="#herz" class="btn-outline">So funktioniert die Prüfung</a>
       </div>
       <ul class="bp-badges" aria-label="Eigenschaften">
         <li>GoBD-konform</li><li>DSGVO-konform</li><li>E-Rechnung-ready</li><li>Entwickelt in Deutschland</li>
       </ul>
     </div>
-    <div class="hero-card">
-      <div class="hero-card-title">Typisches Bauunternehmen — vorher vs. nachher</div>
-      <div class="stat-row">
-        <div class="stat-box"><div class="stat-num">4,5 h</div><div class="stat-label">manueller Aufwand pro Tag</div></div>
-        <div class="stat-box accent"><div class="stat-num">70%</div><div class="stat-label">Zeitersparnis mit KI</div></div>
-        <div class="stat-box accent"><div class="stat-num">~0%</div><div class="stat-label">verpasste Skonto-Fristen</div></div>
-      </div>
-      <div class="stat-row">
-        <div class="stat-box"><div class="stat-num">~99%</div><div class="stat-label">Erkennungs&shy;genauigkeit</div></div>
-        <div class="stat-box"><div class="stat-num">100+</div><div class="stat-label">Belege pro Tag verarbeitbar</div></div>
-        <div class="stat-box"><div class="stat-num">0</div><div class="stat-label">Daten außer Haus</div></div>
-      </div>
-      <div class="process-steps">
-        <div class="process-step"><div class="step-dot">1</div>Rechnung &amp; Lieferschein automatisch erkannt — auch XRechnung &amp; ZUGFeRD</div>
-        <div class="process-step"><div class="step-dot">2</div>Menge &amp; Preis geprüft, Projekt &amp; Kostenstelle zugeordnet</div>
-        <div class="process-step"><div class="step-dot">3</div>Freigabe direkt in Teams — auch mobil</div>
-        <div class="process-step"><div class="step-dot">4</div>Revisionssichere Ablage in SharePoint</div>
-        <div class="process-step"><div class="step-dot">5</div>Übergabe an DATEV oder ERP</div>
-      </div>
+    <div class="pc-wrap">
+      <img class="pc-robot" src="assets/belegpilot-roboter.webp" alt="BelegPilot-Roboter mit gelbem Bauhelm" width="440" height="759">
+    <div class="hero-card pc">
+      <div class="pc-head"><div><div class="pc-kicker">KI-Prüfung · Beispiel</div><div class="pc-title">RE-0412 · Kieswerk B · BV 24-117</div></div><span class="pc-stop">Freigabe gestoppt</span></div>
+      <div class="pc-row pc-th"><div>Position</div><div>Angebot / Lieferschein</div><div>Rechnung</div><div>Ergebnis</div></div>
+      <div class="pc-row"><div class="pc-pos"><strong>Schotter 0/32</strong><span>Preis gegen Angebot</span></div><div class="pc-val">18,50 €/t</div><div class="pc-val">21,00 €/t</div><div class="pc-res bad">+2,50 €/t</div></div>
+      <div class="pc-row"><div class="pc-pos"><strong>Schotter 0/32</strong><span>Menge gegen Lieferschein</span></div><div class="pc-val">12,0 t</div><div class="pc-val">14,0 t</div><div class="pc-res bad">+2,0 t</div></div>
+      <div class="pc-row"><div class="pc-pos"><strong>Maut</strong><span>gegen Angebot</span></div><div class="pc-val">nicht vereinbart</div><div class="pc-val">12,40 €</div><div class="pc-res bad">+12,40 €</div></div>
+      <div class="pc-row"><div class="pc-pos"><strong>Fracht</strong><span>gegen Angebot</span></div><div class="pc-val">85,00 €</div><div class="pc-val">85,00 €</div><div class="pc-res ok">OK</div></div>
+      <div class="pc-foot"><strong>3 Abweichungen erkannt.</strong> Der Bauleiter sieht sie sofort in Teams – gezahlt wird erst nach Klärung.</div>
+    </div>
     </div>
   </div>
+  <div class="hero-steps-wrap"><ol class="hero-steps" aria-label="So läuft es ab"><li><span class="hs-n">1</span><span><strong>Rechnung &amp; Lieferschein automatisch erkannt</strong><em>auch XRechnung &amp; ZUGFeRD</em></span></li><li><span class="hs-n">2</span><span><strong>Menge &amp; Preis geprüft</strong><em>Projekt &amp; Kostenstelle zugeordnet</em></span></li><li><span class="hs-n">3</span><span><strong>Freigabe direkt in Teams</strong><em>auch mobil</em></span></li><li><span class="hs-n">4</span><span><strong>Revisionssichere Ablage</strong><em>in SharePoint</em></span></li><li><span class="hs-n">5</span><span><strong>Übergabe an DATEV oder ERP</strong><em>ohne doppelte Erfassung</em></span></li></ol></div>
 </section>
 <div class="logos-band">
   <div class="logos-inner">
