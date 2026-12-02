@@ -28,7 +28,7 @@
   /* Conversion: Klick auf einen Buchungslink (Microsoft Bookings) */
   w.bpTrackLead = function () {
     if (getConsent() === 'granted' && w.oaiq) {
-      w.oaiq('measure', 'lead_created', { type: 'customer_action' });
+      w.oaiq('measure', 'appointment_scheduled', { type: 'customer_action' });
     }
   };
   if (getConsent() === 'granted') loadPixel();
