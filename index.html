@@ -2,6 +2,42 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
+<!-- ChatGPT Ads Pixel (OpenAI) – lädt nur nach Einwilligung -->
+<script>
+(function (w, d) {
+  var KEY = 'bp_consent_ads';
+  function getConsent() { try { return w.localStorage.getItem(KEY); } catch (e) { return null; } }
+  function loadPixel() {
+    if (w.oaiq) return;
+    (function (w, d, s, u) {
+      if (w.oaiq) return;
+      var q = function () { q.q.push(arguments); };
+      q.q = []; w.oaiq = q;
+      var js = d.createElement(s); js.async = true; js.src = u;
+      var f = d.getElementsByTagName(s)[0]; f.parentNode.insertBefore(js, f);
+    })(w, d, 'script', 'https://bzrcdn.openai.com/sdk/oaiq.min.js');
+    w.oaiq('init', { pixelId: '1e2AzVW9vQbEYamobtPwD7' });
+  }
+  w.bpConsent = {
+    get: getConsent,
+    set: function (v) {
+      try { w.localStorage.setItem(KEY, v); } catch (e) {}
+      if (v === 'granted') loadPixel();
+    }
+  };
+  /* Conversion: Klick auf einen Buchungslink (Microsoft Bookings) */
+  w.bpTrackLead = function () {
+    if (getConsent() === 'granted' && w.oaiq) {
+      w.oaiq('measure', 'lead_created', { type: 'customer_action' });
+    }
+  };
+  if (getConsent() === 'granted') loadPixel();
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="bookings.cloud.microsoft"]');
+    if (a) w.bpTrackLead();
+  }, true);
+})(window, document);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BelegPilot – KI-Belegverarbeitung für Bauunternehmen | Rechnungen, Lieferscheine, Wiegekarten automatisieren</title>
 <meta name="description" content="BelegPilot prüft Preise gegen Ihr Angebot, Mengen gegen Lieferschein und Wiegekarte und ordnet jeden Beleg Projekt und Kostenstelle zu – in Microsoft 365.">
@@ -1364,6 +1400,7 @@ footer .nav-logo span{color:#E8A020!important;}
     <div style="display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap;">
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
+      <a href="#" onclick="bpShowConsent();return false;">Cookie-Einstellungen</a>
       <a href="https://www.linkedin.com/company/81356568">LinkedIn</a>
     </div>
   </div>
@@ -1529,7 +1566,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { set
     if (v === 'Unter 100 Belege') {
       delay(function(){
         msg('<strong style="display:block;margin-bottom:6px;color:#7a5000;">Hinweis zum Belegvolumen</strong>BelegPilot.ai ist für Unternehmen ab 100 Eingangsbelegen pro Monat ausgelegt. Für Ihr aktuelles Volumen ist der Einsatz leider nicht wirtschaftlich.', 'bot-hint');
-        choices([{ label: 'Trotzdem unverbindlich sprechen', fn: function(){ window.open(BOOKINGS, '_blank'); }}]);
+        choices([{ label: 'Trotzdem unverbindlich sprechen', fn: function(){ if (window.bpTrackLead) window.bpTrackLead(); window.open(BOOKINGS, '_blank'); }}]);
       });
     } else {
       delay(q2);
@@ -1592,7 +1629,7 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { set
       ? 'Buchen Sie jetzt Ihre <strong>kostenlose 30-Min-Demo</strong> — Wael Landau zeigt Ihnen persönlich, was möglich ist.'
       : 'Buchen Sie jetzt Ihre <strong>kostenlose Potenzialanalyse</strong> — Wael Landau analysiert gemeinsam mit Ihnen Ihr Einsparpotenzial.';
     msg(intro + '<br><br>' + zielText, 'bot');
-    choices([{ label: 'Jetzt Termin buchen', cta: true, fn: function(){ window.open(BOOKINGS, '_blank'); }}]);
+    choices([{ label: 'Jetzt Termin buchen', cta: true, fn: function(){ if (window.bpTrackLead) window.bpTrackLead(); window.open(BOOKINGS, '_blank'); }}]);
   }
 
   window.bpOpen = function() {
@@ -1617,6 +1654,23 @@ document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { set
     if (b) b.style.display = 'none';
   }, 30000);
 })();
+</script>
+<!-- Cookie-/Tracking-Einwilligung -->
+<div id="bp-consent" role="dialog" aria-live="polite" aria-label="Cookie-Einstellungen" style="display:none;position:fixed;left:1rem;bottom:1rem;max-width:420px;z-index:10000;background:#0D1B2A;color:#fff;border-radius:10px;padding:1.25rem 1.4rem;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:.88rem;line-height:1.5;">
+  <p style="margin:0 0 .9rem;color:#fff;">Wir möchten messen, ob Besucher über unsere Anzeigen in ChatGPT zu uns finden. Dafür nutzen wir mit Ihrer Einwilligung das Mess-Pixel von OpenAI. Mehr in der <a href="datenschutz.html" style="color:#E8A020;">Datenschutzerklärung</a>.</p>
+  <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
+    <button type="button" onclick="bpConsentChoice('granted')" style="background:#E8A020;color:#0D1B2A;border:0;border-radius:6px;padding:.6rem 1.2rem;font-weight:700;cursor:pointer;">Akzeptieren</button>
+    <button type="button" onclick="bpConsentChoice('denied')" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:.6rem 1.2rem;font-weight:600;cursor:pointer;">Ablehnen</button>
+  </div>
+</div>
+<script>
+function bpShowConsent() { var el = document.getElementById('bp-consent'); if (el) el.style.display = 'block'; }
+function bpConsentChoice(v) {
+  if (window.bpConsent) window.bpConsent.set(v);
+  var el = document.getElementById('bp-consent'); if (el) el.style.display = 'none';
+  if (v === 'denied') { try { if (window.oaiq) location.reload(); } catch (e) {} }
+}
+(function () { if (!window.bpConsent || !window.bpConsent.get()) bpShowConsent(); })();
 </script>
 </body>
 </html>
