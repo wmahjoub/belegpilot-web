@@ -585,6 +585,11 @@ footer .nav-logo span{color:#E8A020!important;}
 .hero-checks li{position:relative;padding-left:1.9rem;font-size:1.05rem;color:#0D1B2A;}
 .hero-checks li::before{content:"✓";position:absolute;left:0;top:-1px;width:1.35rem;height:1.35rem;border-radius:50%;background:#E8A020;color:#0D1B2A;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center;}
 .hero-checks b{font-weight:700;}
+.hero-m365{display:inline-flex;align-items:center;gap:.85rem;margin:0 0 1.3rem;padding:.75rem 1.1rem .75rem .9rem;background:#fff;border:1px solid #DCE3EA;border-left:4px solid #0D1B2A;border-radius:10px;box-shadow:0 4px 14px rgba(13,27,42,.06);max-width:100%;}
+.hero-m365-logo{flex:0 0 26px;width:26px;height:26px;display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.hero-m365-logo i{display:block;}
+.hero-m365 strong{display:block;font-size:1rem;color:#0D1B2A;font-weight:700;line-height:1.3;}
+.hero-m365-sub{display:block;font-size:.88rem;color:#4A5A6A;line-height:1.4;}
 .pc{padding:1.5rem;background:#FFFFFF;border:1px solid #E8EDF2;}
 .pc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1rem;}
 .pc-kicker{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6B7C8D;}
@@ -665,8 +670,13 @@ footer .nav-logo span{color:#E8A020!important;}
       <ul class="hero-checks">
         <li><b>Preis</b> gegen Ihr Angebot und Ihre Preisliste</li>
         <li><b>Menge</b> gegen Lieferschein und Wiegekarte</li>
+        <li><b>Projekt &amp; Kostenstelle</b> automatisch zugeordnet</li>
       </ul>
-      <p class="hero-sub">Die KI liest Ihr Angebot als PDF und den Lieferschein, gleicht jede Rechnungsposition ab und stoppt die Freigabe bei Abweichungen. Keine Bestellung im System nötig – direkt in Ihrem Microsoft 365.</p>
+      <div class="hero-m365">
+        <span class="hero-m365-logo" aria-hidden="true"><i style="background:#F25022"></i><i style="background:#7FBA00"></i><i style="background:#00A4EF"></i><i style="background:#FFB900"></i></span>
+        <span><strong>Direkt in Ihrem Microsoft 365</strong><span class="hero-m365-sub">ohne neue Software und ohne Ihre IT umzustellen</span></span>
+      </div>
+      <p class="hero-sub">Die KI liest Ihr Angebot als PDF und den Lieferschein, gleicht jede Rechnungsposition ab und stoppt die Freigabe bei Abweichungen. Keine Bestellung im System nötig.</p>
       <div class="hero-buttons">
         <a href="https://bookings.cloud.microsoft/book/BelegPilot@Landau4Consulting.de/?ismsaljsauthenabled" target="_blank" rel="noopener" class="btn-primary">Kostenloses Pilotprojekt starten</a>
         <a href="#herz" class="btn-outline">So funktioniert die Prüfung</a>
